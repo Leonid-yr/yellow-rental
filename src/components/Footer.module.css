@@ -1,0 +1,139 @@
+.footer {
+  background-color: var(--color-header-bg);
+  border-top: 1px solid var(--color-header-border);
+  padding: 2rem 0 1rem;
+  /* margin-top: 4rem; */
+}
+
+.container {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.footerContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .footerContent {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.linksSection {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .linksSection {
+    width: auto;
+  }
+}
+
+.footerNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .footerNav {
+    justify-content: flex-start;
+  }
+}
+
+.footerLink {
+  color: var(--color-header-text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.footerLink:hover {
+  color: #d97706;
+  text-decoration: none;
+}
+
+.backToTopSection {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .backToTopSection {
+    justify-content: flex-end;
+  }
+}
+
+.backToTopButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  color: #ffffff;
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.backToTopButton:hover {
+  background: linear-gradient(135deg, var(--color-primary-hover), #166534);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.backToTopButton:active {
+  transform: translateY(0);
+}
+
+.backToTopIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.backToTopText {
+  font-weight: 600;
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-header-border);
+}
+
+.copyrightText {
+  color: #9ca3af;
+  font-size: 0.875rem;
+  margin: 0;
+}

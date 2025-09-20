@@ -1,0 +1,226 @@
+.datePicker {
+  position: relative;
+}
+
+.datePickerButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border-primary);
+  border-radius: 0.75rem;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  background-color: var(--color-bg-primary);
+  cursor: pointer;
+}
+
+.datePickerButton:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+.datePickerButton:hover {
+  border-color: var(--color-border-secondary);
+}
+
+.selectedText {
+  color: var(--color-text-primary);
+}
+
+.placeholderText {
+  color: var(--color-text-muted);
+}
+
+.calendarIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+.calendar {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0.25rem;
+  width: 20rem;
+  background-color: var(--color-bg-primary);
+  border-radius: 0.75rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--color-border-primary);
+  z-index: 50;
+  padding: 1rem;
+}
+
+@media (max-width: 480px) {
+  .calendar--left {
+    width: 20rem;
+    left: 80%;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 2rem);
+  }
+  .calendar--right {
+    width: 20rem;
+    right: 80%;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 2rem);
+  }
+}
+
+@media (max-width: 400px) {
+  .calendar {
+    width: 18rem;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 1rem);
+    padding: 0.75rem;
+  }
+  
+  .dayButton {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.75rem;
+  }
+  
+  .monthTitle {
+    font-size: 1rem;
+  }
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.navButton {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+}
+
+.navButton:hover {
+  background-color: var(--color-bg-tertiary);
+}
+
+.navIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.monthTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.dayNames {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.dayName {
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  padding: 0.5rem 0;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+}
+
+.dayButton {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+}
+
+.dayButton:hover {
+  background-color: var(--color-bg-tertiary);
+}
+
+.dayButtonEmpty {
+  cursor: default;
+}
+
+.dayButtonToday {
+  background-color: rgba(22, 163, 74, 0.1);
+  color: var(--color-primary-dark);
+}
+
+.dayButtonSelected {
+  background-color: var(--color-primary);
+  color: var(--color-bg-primary);
+}
+
+.dayButtonSelected:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.dayButtonDisabled {
+  color: var(--color-border-secondary);
+  cursor: not-allowed;
+}
+
+.dayButtonDisabled:hover {
+  background-color: transparent;
+}
+
+.todaySection {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-primary);
+}
+
+.todayButton {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  background-color: transparent;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.todayButton:hover {
+  background-color: rgba(22, 163, 74, 0.05);
+}
+
+.validationMessage {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.validationText {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-error);
+}

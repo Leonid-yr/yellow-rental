@@ -11,7 +11,7 @@
   align-items: center;
   justify-items: center;
   min-height: 100svh;
-  padding: 80px;
+  padding: 0;
   gap: 64px;
   font-family: var(--font-geist-sans);
 }
@@ -32,6 +32,7 @@
   flex-direction: column;
   gap: 32px;
   grid-row-start: 2;
+  padding: 2rem;
 }
 
 .main ol {
@@ -128,12 +129,12 @@ a.secondary {
 
 @media (max-width: 600px) {
   .page {
-    padding: 32px;
-    padding-bottom: 80px;
+    padding: 0;
   }
 
   .main {
     align-items: center;
+    padding: 1rem;
   }
 
   .main ol {

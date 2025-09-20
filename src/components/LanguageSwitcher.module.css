@@ -1,0 +1,108 @@
+.container {
+  position: relative;
+}
+
+.triggerButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s;
+  color: var(--color-header-text-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.triggerButton:hover {
+  background-color: var(--color-header-border);
+  color: var(--color-header-text);
+}
+
+.globeIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.languageCode {
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .languageCode {
+    display: block;
+  }
+}
+
+.chevronIcon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.3s;
+}
+
+.chevronRotated {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  margin-top: 0.5rem;
+  width: 12rem;
+  background-color: var(--color-header-bg);
+  border-radius: 0.75rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--color-header-border);
+  z-index: 50;
+  overflow: hidden;
+}
+
+.dropdownContent {
+  padding: 0.5rem 0;
+}
+
+.languageOption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  transition: background-color 0.3s;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-header-text-secondary);
+}
+
+.languageOption:hover {
+  background-color: var(--color-header-border);
+}
+
+.languageOptionActive {
+  background-color: var(--color-header-border);
+  color: var(--color-primary);
+}
+
+.languageInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.flag {
+  font-size: 1.125rem;
+}
+
+.languageName {
+  font-weight: 500;
+}
+
+.checkIcon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-primary);
+}

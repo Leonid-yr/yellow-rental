@@ -1,0 +1,397 @@
+.filtersContainer {
+  background-color: var(--color-bg-primary);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2.5px;
+  /* overflow: hidden; */
+  /* max-width: 80rem; */
+  margin: auto;
+  margin-top: 2.5rem;
+  box-sizing: border-box;
+}
+
+.filtersHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  /* background: #f8f9fa; */
+  border-bottom: 1px solid var(--color-border-primary);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.filtersToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--color-bg-primary);
+  border: 2px solid var(--color-border-primary);
+  border-radius: 8px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.filtersToggle:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filtersToggleActive {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg-primary);
+}
+.filtersToggleActive:hover {
+  background: var(--color-bg-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filterIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.activeIndicator {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background: var(--color-error);
+  border-radius: 50%;
+  border: 2px solid var(--color-bg-primary);
+}
+
+.sortContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sortLabel {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.sortButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sortButton:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.sortButtonActive {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg-primary);
+}
+.sortButtonActive:hover {
+  background: var(--color-bg-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.sortIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.filtersPanel {
+  background: var(--color-bg-primary);
+  border-top: 1px solid var(--color-border-primary);
+}
+
+.filtersContent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filterLabel {
+  font-weight: 500;
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.filterSelect {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border-primary);
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.filterSelect:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+.filterSelect:hover {
+  border-color: var(--color-border-secondary);
+}
+
+/* Кастомный dropdown стили */
+.filterDropdown {
+  position: relative;
+}
+
+.filterDropdownButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-border-primary);
+  border-radius: 0.75rem;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  background-color: var(--color-bg-primary);
+  cursor: pointer;
+  color: var(--color-text-primary);
+}
+
+.filterDropdownButton:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+.filterDropdownButton:hover {
+  border-color: var(--color-border-secondary);
+}
+
+.filterDropdownText {
+  color: var(--color-text-primary);
+}
+
+.filterDropdownPlaceholder {
+  color: var(--color-text-muted);
+}
+
+.filterDropdownIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-text-muted);
+  transition: transform 0.2s ease;
+}
+
+.filterDropdownIconOpen {
+  transform: rotate(180deg);
+}
+
+.filterDropdownMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.25rem;
+  background-color: var(--color-bg-primary);
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--color-border-primary);
+  z-index: 50;
+  max-height: 12rem;
+  overflow-y: auto;
+}
+
+.filterDropdownOption {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+}
+
+.filterDropdownOption:hover {
+  background-color: var(--color-bg-tertiary);
+}
+
+.filterDropdownOption:first-child {
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.filterDropdownOption:last-child {
+  border-radius: 0 0 0.75rem 0.75rem;
+}
+
+.filterDropdownOptionSelected {
+  background-color: var(--color-primary);
+  color: var(--color-bg-primary);
+}
+
+.filterDropdownOptionSelected:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.filtersActions {
+  padding: 16px 20px;
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border-primary);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.clearFiltersButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--color-error);
+  color: var(--color-bg-primary);
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.clearFiltersButton:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.clearFiltersButton:disabled {
+  background: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.clearIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 20px;
+  background: rgba(22, 163, 74, 0.05);
+  border-top: 1px solid var(--color-border-primary);
+}
+
+.activeFilter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--color-primary);
+}
+
+.activeFilterLabel {
+  font-weight: 500;
+}
+
+.activeFilterValue {
+  font-weight: 600;
+}
+
+.removeFilterButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: var(--color-primary);
+  color: var(--color-bg-primary);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.removeFilterButton:hover {
+  background: var(--color-primary-hover);
+}
+
+.removeIcon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .filtersHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .sortContainer {
+    justify-content: center;
+  }
+  
+  .filtersContent {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .filtersActions {
+    justify-content: center;
+  }
+  
+  .activeFilters {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .filtersHeader {
+    padding: 12px 16px;
+  }
+  
+  .filtersContent {
+    padding: 16px;
+  }
+  
+  .filtersActions {
+    padding: 12px 16px;
+  }
+  
+  .activeFilters {
+    padding: 12px 16px;
+  }
+}
+
+

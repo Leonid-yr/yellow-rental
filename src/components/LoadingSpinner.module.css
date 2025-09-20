@@ -1,0 +1,342 @@
+/* Overlay */
+.loadingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-bg-tertiary) 25%, var(--color-primary) 50%, var(--color-primary-hover) 75%, var(--color-primary-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  /* backdrop-filter: blur(10px); */
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Container */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border-primary);
+  min-width: 300px;
+  animation: slideUp 0.5s ease-out;
+}
+
+/* Logo Container */
+.logoContainer {
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.logoSpinner {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  animation: rotate 2s linear infinite;
+}
+
+.logoCircle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--color-primary), var(--color-primary-hover), var(--color-primary-dark), var(--color-primary));
+  background-size: 400% 400%;
+  animation: gradientShift 3s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 30px rgba(22, 163, 74, 0.5);
+}
+
+.logoCircle::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--color-primary), var(--color-primary-hover), var(--color-primary-dark), var(--color-primary));
+  background-size: 400% 400%;
+  animation: gradientShift 3s ease-in-out infinite reverse;
+  z-index: -1;
+  filter: blur(8px);
+  opacity: 0.7;
+}
+
+.logoInner {
+  width: 55px;
+  height: 55px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.logoImage {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  animation: logoPulse 2s ease-in-out infinite;
+}
+
+/* Text Container */
+.textContainer {
+  margin-bottom: 2rem;
+}
+
+.loadingTitle {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0 0 0.5rem 0;
+  animation: titleSlide 0.8s ease-out 0.3s both;
+}
+
+.loadingMessage {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+  animation: messageSlide 0.8s ease-out 0.5s both;
+}
+
+/* Dots Animation */
+.dotsContainer {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  animation: dotsSlide 0.8s ease-out 0.7s both;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  border-radius: 50%;
+  animation: dotBounce 1.4s ease-in-out infinite;
+}
+
+.dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Progress Bar */
+.progressContainer {
+  width: 200px;
+  height: 4px;
+  background: var(--color-border-primary);
+  border-radius: 2px;
+  overflow: hidden;
+  animation: progressSlide 0.8s ease-out 0.9s both;
+}
+
+.progressBar {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover), var(--color-primary-dark));
+  background-size: 200% 100%;
+  border-radius: 2px;
+  animation: progressFill 2s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes titleSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes messageSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dotsSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dotBounce {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes progressSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressFill {
+  0% {
+    background-position: -200% 0;
+    width: 0%;
+  }
+  50% {
+    width: 70%;
+  }
+  100% {
+    background-position: 200% 0;
+    width: 100%;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .loadingContainer {
+    min-width: 280px;
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+
+  .logoSpinner {
+    width: 60px;
+    height: 60px;
+  }
+
+  .logoInner {
+    width: 45px;
+    height: 45px;
+  }
+
+  .logoText {
+    font-size: 1.2rem;
+  }
+
+  .loadingTitle {
+    font-size: 1.5rem;
+  }
+
+  .loadingMessage {
+    font-size: 0.9rem;
+  }
+
+  .progressContainer {
+    width: 150px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .loadingContainer {
+    background: rgba(31, 41, 55, 0.95);
+    border: 1px solid var(--color-border-secondary);
+  }
+
+  .loadingTitle {
+    color: var(--color-header-text);
+  }
+
+  .loadingMessage {
+    color: var(--color-header-text-secondary);
+  }
+
+  .progressContainer {
+    background: var(--color-header-border);
+  }
+}

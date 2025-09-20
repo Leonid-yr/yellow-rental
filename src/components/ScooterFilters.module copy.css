@@ -1,0 +1,296 @@
+.filtersContainer {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2.5px;
+  /* overflow: hidden; */
+  /* max-width: 80rem; */
+  margin: auto;
+  margin-top: 2.5rem;
+  box-sizing: border-box;
+}
+
+.filtersHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  /* background: #f8f9fa; */
+  border-bottom: 1px solid #e9ecef;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.filtersToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #fff;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #495057;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.filtersToggle:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filtersToggleActive {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+.filtersToggleActive:hover {
+  background: #fff;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filterIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.activeIndicator {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background: #dc3545;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+.sortContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sortLabel {
+  font-weight: 500;
+  color: #495057;
+  font-size: 14px;
+}
+
+.sortButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #495057;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sortButton:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.sortButtonActive {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+.sortButtonActive:hover {
+  background: #fff;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.sortIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.filtersPanel {
+  background: #fff;
+  border-top: 1px solid #e9ecef;
+}
+
+.filtersContent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filterLabel {
+  font-weight: 500;
+  color: #495057;
+  font-size: 14px;
+}
+
+.filterSelect {
+  padding: 10px 12px;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #495057;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.filterSelect:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+.filterSelect:hover {
+  border-color: var(--color-primary);
+}
+
+.filtersActions {
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.clearFiltersButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.clearFiltersButton:hover:not(:disabled) {
+  background: #c82333;
+}
+
+.clearFiltersButton:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+.clearIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 20px;
+  background: #e3f2fd;
+  border-top: 1px solid #e9ecef;
+}
+
+.activeFilter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #fff;
+  border: 1px solid var(--color-primary);
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--color-primary);
+}
+
+.activeFilterLabel {
+  font-weight: 500;
+}
+
+.activeFilterValue {
+  font-weight: 600;
+}
+
+.removeFilterButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 2px;
+  transition: background-color 0.2s ease;
+}
+
+.removeFilterButton:hover {
+  background: #0056b3;
+}
+
+.removeIcon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .filtersHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .sortContainer {
+    justify-content: center;
+  }
+  
+  .filtersContent {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .filtersActions {
+    justify-content: center;
+  }
+  
+  .activeFilters {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .filtersHeader {
+    padding: 12px 16px;
+  }
+  
+  .filtersContent {
+    padding: 16px;
+  }
+  
+  .filtersActions {
+    padding: 12px 16px;
+  }
+  
+  .activeFilters {
+    padding: 12px 16px;
+  }
+}
+
+
