@@ -20,8 +20,8 @@ async function handleGetBookingNew(req, res) {
       });
     });
 
-    console.log('✅ Retrieved bookingNew documents:', bookings.length);
-    console.log('📋 All bookingNew documents:', bookings);
+    // console.log('✅ Retrieved bookingNew documents:', bookings.length);
+    // console.log('📋 All bookingNew documents:', bookings);
 
     return res.status(200).json({
       success: true,

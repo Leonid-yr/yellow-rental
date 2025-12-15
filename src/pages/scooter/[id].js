@@ -1,15 +1,23 @@
 import { useState, useEffect } from 'react';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { getTranslation } from '../../locales/translations';
 import { api } from '../../utils/api';
+import { utmStorage } from '../../utils/utmStorage';
 import { addPricesToScooters } from '../../utils/priceMatcher';
 import { calculateScooterPrice, formatPrice,roundToFifty } from '../../utils/priceCalculator';
 import { getCachedScooterById, getAllCachedData, isCacheValid, cacheScooters, cachePrices } from '../../utils/dataCache';
-import { ArrowLeft, MapPin, Calendar, Clock, Truck, ChevronLeft, ChevronRight } from 'lucide-react';
+import { checkScooterAvailabilityFromForm } from '../../utils/availabilityChecker';
+import { ArrowLeft, MapPin, Calendar, Clock, Truck, ChevronLeft,CreditCard, ChevronRight } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
-import PageLoader from '../../components/PageLoader';
+import PageLoaderScooter from '../../components/PageLoaderScooter';
+import HelmetPicker from '../../components/HelmetPicker';
+import BookingSuccessModal from '../../components/BookingSuccessModal';
+// import LoadingSpinner from '../../components/LoadingSpinner';
+import ScooterUnavailableModal from '../../components/ScooterUnavailableModal';
 import styles from '../../styles/ScooterDetail.module.css';
+import stylesLoad from '../../components/PlaystationBookingModal.module.css'
 
 export default function ScooterDetailPage() {
   const { language } = useLanguage();
@@ -34,6 +42,15 @@ export default function ScooterDetailPage() {
 
   // Состояние валидации
   const [validationErrors, setValidationErrors] = useState({});
+  
+  // Состояние модального окна успешного бронирования
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [bookingInfo, setBookingInfo] = useState(null);
+  const [showLoadingAfterBooking, setShowLoadingAfterBooking] = useState(false);
+  
+  // Состояние для проверки доступности
+  const [isCheckingAvailability, setIsCheckingAvailability] = useState(false);
+  const [showUnavailableModal, setShowUnavailableModal] = useState(false);
 
   // Получаем параметры из URL
   const { 
@@ -107,6 +124,99 @@ export default function ScooterDetailPage() {
 
   const rentalDays = calculateRentalDays();
 
+  // Функция для проверки, является ли дата аренды послезавтра или позже
+  const isStartDateDayAfterTomorrow = () => {
+    if (!startDate) return false;
+    
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    
+    const dayAfterTomorrow = new Date(today);
+    dayAfterTomorrow.setDate(dayAfterTomorrow.getDate() + 2);
+    
+    const rentalStartDate = new Date(startDate);
+    rentalStartDate.setHours(0, 0, 0, 0);
+    
+    // Возвращаем true, если дата аренды >= послезавтра
+    return rentalStartDate >= dayAfterTomorrow;
+  };
+
+  const getColorDisplay = (color) => {
+    if (!color) return 'N/A';
+    
+    const colorMap = {
+      'blue': {
+        ru: 'Синий',
+        en: 'Blue'
+      },
+      'red': {
+        ru: 'Красный',
+        en: 'Red'
+      },
+      'green': {
+        ru: 'Зеленый',
+        en: 'Green'
+      },
+      'black': {
+        ru: 'Черный',
+        en: 'Black'
+      },
+      'white': {
+        ru: 'Белый',
+        en: 'White'
+      },
+      'yellow': {
+        ru: 'Желтый',
+        en: 'Yellow'
+      },
+      'orange': {
+        ru: 'Оранжевый',
+        en: 'Orange'
+      },
+      'purple': {
+        ru: 'Фиолетовый',
+        en: 'Purple'
+      },
+      'pink': {
+        ru: 'Розовый',
+        en: 'Pink'
+      },
+      'gray': {
+        ru: 'Серый',
+        en: 'Gray'
+      },
+      'grey': {
+        ru: 'Серый',
+        en: 'Grey'
+      },
+      'brown': {
+        ru: 'Коричневый',
+        en: 'Brown'
+      },
+      'silver': {
+        ru: 'Серебряный',
+        en: 'Silver'
+      },
+      'gold': {
+        ru: 'Золотой',
+        en: 'Gold'
+      }
+    };
+    
+    const normalizedColor = color.toLowerCase();
+    const translation = colorMap[normalizedColor];
+    
+    if (translation) {
+      return translation[language] || translation.ru;
+    }
+    
+    // Если цвет не найден в мапе, возвращаем с заглавной буквы
+    return color.charAt(0).toUpperCase() + color.slice(1).toLowerCase();
+  };
+
   const formatDate = (dateString) => {
     if (!dateString) return '';
     const date = new Date(dateString);
@@ -114,27 +224,34 @@ export default function ScooterDetailPage() {
   };
 
   const getDeliveryLocationText = (location) => {
-    const locations = {
-      'airport': language === 'ru' ? 'Аэропорт' : 'Airport',
-      'central': language === 'ru' ? 'Центральные районы' : 'Central Areas',
-      'beaches': language === 'ru' ? 'Основные пляжи' : 'Main Beaches',
-      'self-pickup': language === 'ru' ? 'Сам заберу' : 'Self Pickup'
-    };
-    return locations[location] || location;
+    const deliveryOptions = [
+      { value: 'self-pickup', label: language === 'ru' ? 'Сам заберу' : 'Self Pickup' },
+      { value: 'kathu', label: language === 'ru' ? 'Кату' : 'Kathu' },
+      { value: 'phuket-town', label: language === 'ru' ? 'Пхукет город' : 'Phuket town' },
+      { value: 'patong', label: language === 'ru' ? 'Патонг' : 'Patong' },
+      { value: 'ko-kaeo', label: language === 'ru' ? 'Кох Кай' : 'Ko Kaeo' },
+      { value: 'wichit', label: language === 'ru' ? 'Вичит' : 'Wichit' },
+      { value: 'karon', label: language === 'ru' ? 'Карон' : 'Karon' },
+      { value: 'kamala', label: language === 'ru' ? 'Камала' : 'Kamala' },
+      { value: 'chalong', label: language === 'ru' ? 'Чалонг' : 'Chalong' },
+      { value: 'kata', label: language === 'ru' ? 'Ката' : 'Kata' },
+      { value: 'rawai', label: language === 'ru' ? 'Равай' : 'Rawai' },
+      { value: 'surin', label: language === 'ru' ? 'Сурин' : 'Surin' },
+      { value: 'bang-tao', label: language === 'ru' ? 'Банг Тао' : 'Bang Tao' },
+      { value: 'nai-harn', label: language === 'ru' ? 'Най Харн' : 'Nai Harn' },
+      { value: 'bang-tao-north', label: language === 'ru' ? 'Север Банг Тао' : 'Bang Tao North' },
+      { value: 'thalang', label: language === 'ru' ? 'Таланг' : 'Thalang' },
+      { value: 'pa-klok', label: language === 'ru' ? 'Паклок' : 'Pa Klok' },
+      { value: 'nai-thon', label: language === 'ru' ? 'Найтон' : 'Nai Thon' },
+      { value: 'airport', label: language === 'ru' ? 'Аэропорт' : 'Airport' },
+      { value: 'mai-khao', label: language === 'ru' ? 'Май Кхао' : 'Mai Khao' },
+      { value: 'beyond-airport', label: language === 'ru' ? 'За аэропортом' : 'Beyond the airport' }
+    ];
+    
+    const foundOption = deliveryOptions.find(option => option.value === location);
+    return foundOption ? foundOption.label : location;
   };
 
-  const getScooterClass = (volume) => {
-    if (!volume) return language === 'ru' ? 'Не указан' : 'Not specified';
-    
-    const volumeNum = parseInt(volume);
-    if (volumeNum <= 125) {
-      return language === 'ru' ? 'Компактный' : 'Compact';
-    } else if (volumeNum <= 200) {
-      return language === 'ru' ? 'Средний' : 'Medium';
-    } else {
-      return language === 'ru' ? 'Большой' : 'Large';
-    }
-  };
 
   const handleImageNavigation = (direction) => {
     if (!scooter?.imageUrl || !Array.isArray(scooter.imageUrl)) {
@@ -188,7 +305,7 @@ export default function ScooterDetailPage() {
   const handleBackToScooters = () => {
     if (from) {
       // Добавляем параметр scrollTo к существующим параметрам
-      const url = new URL(`/scooters${from}`, window.location.origin);
+      const url = new URL(`/scooter${from}`, window.location.origin);
       url.searchParams.set('scrollTo', id);
       router.push(url.pathname + url.search);
     } else {
@@ -200,19 +317,54 @@ export default function ScooterDetailPage() {
       if (deliveryLocation) params.append('deliveryLocation', deliveryLocation);
       params.append('scrollTo', id);
       
-      router.push(`/scooters?${params.toString()}`);
+      router.push(`/scooter?${params.toString()}`);
     }
   };
 
-  const handleConfirmBooking = async () => {
-    // Валидируем форму
+  // Функция для проверки доступности скутера
+  const handleCheckAvailability = async () => {
     if (!validateForm()) {
       // console.log('❌ Form validation failed:', validationErrors);
       return;
     }
-    
     try {
-      setLoading(true);
+      setShowLoadingAfterBooking(true);
+      setIsCheckingAvailability(true);
+      console.log('🔍 Checking availability for scooter:', id);
+      
+      const availabilityResult = await checkScooterAvailabilityFromForm(id, {
+        startDate,
+        endDate,
+        startTime,
+        endTime
+      });
+
+      if (availabilityResult.isAvailable) {
+        handleConfirmBooking()
+      } else {
+        setShowLoadingAfterBooking(false);
+        console.log('❌ Scooter is not available:', availabilityResult.reason);
+        
+        // Очищаем localStorage с данными скутеров
+        localStorage.removeItem('scootersData');
+        console.log('🗑️ Cleared scootersData from localStorage');
+        
+        // Показываем модальное окно о недоступности
+        setShowUnavailableModal(true);
+      }
+
+    } catch (error) {
+      console.error('❌ Error checking availability:', error);
+    } finally {
+      setIsCheckingAvailability(false);
+    }
+  };
+
+  const handleConfirmBooking = async () => {
+    try {
+      // Получаем utm_agent из localStorage (если есть)
+      const utmAgent = utmStorage.getUtm();
+      
       // Подготавливаем данные для отправки
       const bookingData = {
         scooterId: id,
@@ -227,12 +379,13 @@ export default function ScooterDetailPage() {
         deposit,
         helmets: rentalForm.helmets,
         comment: rentalForm.comment,
+        customerName: rentalForm.customerName || "Не указано",
         telegramPhone: rentalForm.telegramPhone,
         whatsappPhone: rentalForm.whatsappPhone,
-        deliveryAddress: rentalForm.deliveryAddress
+        deliveryAddress: rentalForm.deliveryAddress,
+        utmAgent: utmAgent || '',
       };
       
-      // console.log('📤 Sending booking data:', bookingData);
       
       // Отправляем данные на сервер
       const response = await api.createBooking(bookingData);
@@ -240,14 +393,36 @@ export default function ScooterDetailPage() {
       if (response.success) {
         // console.log('✅ Booking created successfully:', response.data);
         
-        // Показываем сообщение об успехе (можно добавить toast или модальное окно)
-        alert(language === 'ru' 
-          ? `Бронирование успешно создано! ID: ${response.data.bookingId}` 
-          : `Booking created successfully! ID: ${response.data.bookingId}`
-        );
+        // Подготавливаем информацию для модального окна
+        setBookingInfo({
+          itemName: `${scooter.brand} ${scooter.model}`,
+          regNumber: scooter.regNumber,
+          color: scooter.color,
+          lang: language,
+          rentalAmount: roundToFifty(price) || 0,
+          deliveryAmount: deliveryCost,
+          deposit: deposit,
+          startDate: startDate,
+          endDate: endDate,
+          startTime: startTime,
+          endTime: endTime,
+          deliveryLocation: deliveryLocation,
+          deliveryAddress: rentalForm.deliveryAddress,
+          helmets: rentalForm.helmets,
+          comment: rentalForm.comment,
+          customerName:rentalForm.customerName,
+          telegramPhone: rentalForm.telegramPhone,
+          whatsappPhone: rentalForm.whatsappPhone,
+        });
+        setShowSuccessModal(true);
+        // Показываем загрузочный экран на 1.5 секунды
+        // setShowLoadingAfterBooking(true);
         
-        // Возвращаемся к списку скутеров
-        handleBackToScooters();
+        // setTimeout(() => {
+        //   setShowLoadingAfterBooking(false);
+          
+        //   setShowSuccessModal(true);
+        // }, 1500);
       } else {
         throw new Error(response.message || 'Failed to create booking');
       }
@@ -264,12 +439,50 @@ export default function ScooterDetailPage() {
       setLoading(false);
     }
   };
+  const handleConfirmBookingTest = () => {
+    console.log("handleConfirmBookingTest");
+    setShowSuccessModal(true);
+    const bookingData = {
+      scooterId: id,
+      createdBy:"site",
+      startDate,
+      endDate,
+      startTime,
+      endTime,
+      deliveryLocation,
+      rentalAmount:  roundToFifty(price) || 0,
+      deliveryAmount: deliveryCost,
+      deposit,
+      helmets: rentalForm.helmets,
+      comment: rentalForm.comment,
+      telegramPhone: rentalForm.telegramPhone,
+      whatsappPhone: rentalForm.whatsappPhone,
+      deliveryAddress: rentalForm.deliveryAddress
+    };
+    setBookingInfo({
+      itemName: `${scooter.brand} ${scooter.model} (${scooter.numberReg})`,
+      rentalAmount: roundToFifty(price) || 0,
+      deposit: deposit,
+      startDate: startDate,
+      endDate: endDate,
+      startTime: startTime,
+      endTime: endTime,
+      deliveryLocation: deliveryLocation,
+      deliveryAddress: rentalForm.deliveryAddress,
+      helmets: rentalForm.helmets,
+      comment: rentalForm.comment,
+      telegramPhone: rentalForm.telegramPhone,
+      whatsappPhone: rentalForm.whatsappPhone,
+    });
+
+  };
+
 
   if (loading) {
     return (
-      <PageLoader 
+      <PageLoaderScooter 
         message={language === 'ru' ? 'Загрузка скутера...' : 'Loading scooter...'} 
-        size="large"
+        size="medium"
       />
     );
   }
@@ -295,23 +508,32 @@ export default function ScooterDetailPage() {
   // const deposit = priceData.addReservation?.deposit || '3000/100$';
   // Получаем цену доставки из URL или используем значение по умолчанию
   const deliveryCost = deliveryPrice ? parseInt(deliveryPrice) : (deliveryLocation === 'self-pickup' ? 0 : 500);
-
-  // Отладочная информация
-  // console.log('🔍 Scooter detail debug:', {
-  //   scooter,
-  //   bikeData,
-  //   // priceData,
-  //   rentalDays,
-  //   price,
-  //   startDate,
-  //   endDate,
-  //   startTime,
-  //   endTime,
-  //   deliveryLocation
-  // });
+  // SEO variables
+  const pageTitle = scooter 
+    ? `${bikeData.brand} ${bikeData.model} | ${language === 'ru' ? 'Аренда скутера' : 'Scooter Rental'} | Yellow Rental`
+    : language === 'ru' 
+      ? 'Скутер | Yellow Rental'
+      : 'Scooter | Yellow Rental';
+  
+  const description = scooter 
+    ? language === 'ru'
+      ? `Аренда ${bikeData.brand} ${bikeData.model} на Пхукете. ${bikeData.color ? `Цвет: ${getColorDisplay(bikeData.color)}. ` : ''}Доставка по всему острову, гибкая оплата.`
+      : `${bikeData.brand} ${bikeData.model} rental in Phuket. ${bikeData.color ? `Color: ${getColorDisplay(bikeData.color)}. ` : ''}Island-wide delivery, flexible payment.`
+    : language === 'ru'
+      ? 'Аренда скутера на Пхукете с доставкой по всему острову'
+      : 'Scooter rental in Phuket with island-wide delivery';
 
   return (
-    <div className={styles.container}>
+    <div>
+      <Head>
+        <title>{pageTitle}</title>
+        <meta name="description" content={description} />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta httpEquiv="Content-Language" content={language === 'ru' ? 'ru' : 'en'} />
+      </Head>
+
+      <div className={styles.container}>
       {/* Header */}
       <div className={styles.header}>
         <button onClick={handleBackToScooters} className={styles.backButton}>
@@ -324,9 +546,7 @@ export default function ScooterDetailPage() {
       </div>
 
       <div className={styles.content}>
-        {/* Left Column - Images and Details */}
-        <div className={styles.leftColumn}>
-          {/* Image Gallery */}
+        {/* Image Gallery - отдельно для мобильной адаптации */}
           <div className={styles.imageGallery}>
             <div className={styles.mainImage}>
               {bikeData.imageUrl && Array.isArray(bikeData.imageUrl) && bikeData.imageUrl.length > 0 ? (
@@ -391,46 +611,44 @@ export default function ScooterDetailPage() {
             )}
           </div>
 
-          {/* Scooter Details */}
-          <div className={styles.details}>
-            <h2 className={styles.detailsTitle}>
+        {/* Left Column - Specifications and Description */}
+        <div className={styles.leftColumn}>
+          {/* Specifications */}
+          <div className={styles.specifications}>
+            {/* <h3 className={styles.specificationsTitle}>
               {language === 'ru' ? 'Характеристики' : 'Specifications'}
-            </h2>
+            </h3> */}
             
-            <div className={styles.detailsGrid}>
-              <div className={styles.detailItem}>
-                <span className={styles.detailLabel}>{language === 'ru' ? 'Бренд' : 'Brand'}:</span>
-                <span className={styles.detailValue}>{bikeData.brand}</span>
+            <div className={styles.specificationsGrid}>
+              <div className={styles.specItem}>
+                <span className={styles.specLabel}>{language === 'ru' ? 'Бренд' : 'Brand'}:</span>
+                <span className={styles.specValue}>{bikeData.brand}</span>
               </div>
               
-              <div className={styles.detailItem}>
-                <span className={styles.detailLabel}>{language === 'ru' ? 'Модель' : 'Model'}:</span>
-                <span className={styles.detailValue}>{bikeData.model}</span>
+              <div className={styles.specItem}>
+                <span className={styles.specLabel}>{language === 'ru' ? 'Модель' : 'Model'}:</span>
+                <span className={styles.specValue}>{bikeData.model}</span>
               </div>
               
-              <div className={styles.detailItem}>
-                <span className={styles.detailLabel}>{language === 'ru' ? 'Цвет' : 'Color'}:</span>
-                <span className={styles.detailValue}>{bikeData.color}</span>
+              <div className={styles.specItem}>
+                <span className={styles.specLabel}>{language === 'ru' ? 'Цвет' : 'Color'}:</span>
+                <span className={styles.specValue}>{getColorDisplay(bikeData.color)}</span>
               </div>
               
-              <div className={styles.detailItem}>
-                <span className={styles.detailLabel}>{language === 'ru' ? 'Год' : 'Year'}:</span>
-                <span className={styles.detailValue}>{bikeData.year}</span>
+              <div className={styles.specItem}>
+                <span className={styles.specLabel}>{language === 'ru' ? 'Год' : 'Year'}:</span>
+                <span className={styles.specValue}>{bikeData.year}</span>
               </div>
               
-              <div className={styles.detailItem}>
-                <span className={styles.detailLabel}>{language === 'ru' ? 'Объем двигателя' : 'Engine Volume'}:</span>
-                <span className={styles.detailValue}>{bikeData.volume}cc</span>
+              <div className={styles.specItem}>
+                <span className={styles.specLabel}>{language === 'ru' ? 'Объем двигателя' : 'Engine Volume'}:</span>
+                <span className={styles.specValue}>{bikeData.volume}cc</span>
               </div>
               
-              <div className={styles.detailItem}>
-                <span className={styles.detailLabel}>{language === 'ru' ? 'Класс' : 'Class'}:</span>
-                <span className={styles.detailValue}>{getScooterClass(bikeData.volume)}</span>
+              <div className={styles.specItem}>
+                <span className={styles.specLabel}>{language === 'ru' ? 'Пробег' : 'Mileage'}:</span>
+                <span className={styles.specValue}>{bikeData.mileageNow || 'N/A'} km</span>
               </div>
-              
-              <div className={styles.detailItem}>
-                <span className={styles.detailLabel}>{language === 'ru' ? 'Пробег' : 'Mileage'}:</span>
-                <span className={styles.detailValue}>{bikeData.mileageNow || 'N/A'} km</span>
               </div>
             </div>
 
@@ -450,11 +668,11 @@ export default function ScooterDetailPage() {
                 </div>
               );
             })()}
-          </div>
         </div>
 
         {/* Right Column - Rental Details */}
         <div className={styles.rightColumn}>
+          {/* Rental Details */}
           <div className={styles.rentalCard}>
             <h2 className={styles.rentalTitle}>
               {language === 'ru' ? 'Детали аренды' : 'Rental Details'}
@@ -478,12 +696,19 @@ export default function ScooterDetailPage() {
 
             {/* Price Summary */}
             <div className={styles.priceSummary}>
-              <div className={styles.priceItem}>
+              <div className={styles.priceItem} style={{marginBottom: rentalDays>59 ? '0rem' : '0.75rem'}}>
                 <span>{language === 'ru' ? 'Аренда' : 'Rental'} ({rentalDays} {language === 'ru' ? 'дней' : 'days'}):</span>
                 <span className={styles.priceValue}>
                   {price ? formatPrice(price) : 'N/A'}
                 </span>
               </div>
+              {rentalDays>59 && <div className={styles.priceItemMontly}>
+                <span>{language === 'ru' ? 'Платеж в месяц' : 'Monthly Payment'}:</span>
+                <span className={styles.priceValueMontly}>
+                  {(rentalDays > 59 && rentalDays < 90) ? formatPrice(price/2) : formatPrice(price/3)}
+                </span>
+              </div>
+          }
               
               <div className={styles.priceItem}>
                 <span>{language === 'ru' ? 'Депозит' : 'Deposit'}:</span>
@@ -505,6 +730,28 @@ export default function ScooterDetailPage() {
               </div>
             </div>
 
+            {/* Payment Information */}
+            <div className={styles.paymentInfo}>
+              <div className={styles.paymentInfoIcon}>
+                <CreditCard className={styles.paymentIcon} />
+              </div>
+              <div className={styles.paymentInfoContent}>
+                <h4 className={styles.paymentInfoTitle}>
+                  {language === 'ru' ? 'Информация об оплате' : 'Payment Information'}
+                </h4>
+                <p className={styles.paymentInfoText}>
+                  {isStartDateDayAfterTomorrow() 
+                    ? (language === 'ru' 
+                        ? 'Оплата аренды и депозита осуществляется после получения скутера. Для подтверждения бронирования нужно внести предоплату в размере 5000 рублей.'
+                        : 'Payment for rental and deposit is made after receiving the scooter. To confirm the booking, you need to make a prepayment of $150.')
+                    : (language === 'ru'
+                        ? 'Оплата аренды и депозита осуществляется после получения скутера.'
+                        : 'Payment for rental and deposit is made after receiving the scooter.')
+                  }
+                </p>
+              </div>
+            </div>
+
             {/* Rental Form */}
             <div className={styles.rentalForm}>
               <h3 className={styles.formTitle}>
@@ -515,17 +762,12 @@ export default function ScooterDetailPage() {
                 <label className={styles.formLabel}>
                   {language === 'ru' ? 'Количество шлемов' : 'Number of Helmets'}:
                 </label>
-                <select 
-                  className={styles.formSelect}
+                <HelmetPicker
                   value={rentalForm.helmets}
-                  onChange={(e) => handleFormChange('helmets', e.target.value)}
-                >
-                  <option value="0">{language === 'ru' ? 'Нет' : 'None'}</option>
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                </select>
+                  onChange={(value) => handleFormChange('helmets', value)}
+                  language={language}
+                  placeholder={language === 'ru' ? 'Выбрать' : 'Choose'}
+                />
               </div>
               
               <div className={styles.formGroup}>
@@ -540,40 +782,25 @@ export default function ScooterDetailPage() {
                   rows={3}
                 />
               </div>
-              
-              {/* <div className={styles.formGroup}>
+              <div className={styles.formGroup}>
                 <label className={styles.formLabel}>
-                  {language === 'ru' ? 'Контактный телефон' : 'Contact Phone'}:
+                  {language === 'ru' ? 'Ваше имя' : 'Your name'}:
+                </label>
+                <input 
+                  type="text"
+                  className={styles.formInput}
+                    value={rentalForm.customerName}
+                    onChange={(e) => handleFormChange('customerName', e.target.value)}
+                    placeholder={language === 'ru' ? 'Как к вам обращаться?' : 'What should we call you?'}
+                  />
+                </div>
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>
+                  {language === 'ru' ? 'Телефон Telegram' : 'Telegram Phone'}:
                 </label>
                 <input 
                   type="tel"
                   className={styles.formInput}
-                  value={rentalForm.phone}
-                  onChange={(e) => handleFormChange('phone', e.target.value)}
-                  placeholder={language === 'ru' ? '+66 XX XXX XXXX' : '+66 XX XXX XXXX'}
-                />
-              </div> */}
-              
-
-              {/* Контактная информация */}
-              <div className={styles.formSection}>
-                <h4 className={styles.formSectionTitle}>
-                  {language === 'ru' ? 'Контактная информация' : 'Contact Information'}
-                </h4>
-                <p className={styles.formHint}>
-                  {language === 'ru' 
-                    ? 'Укажите хотя бы один способ связи для подтверждения бронирования' 
-                    : 'Please provide at least one contact method for booking confirmation'
-                  }
-                </p>
-                
-                <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>
-                    {language === 'ru' ? 'Номер телефона Telegram' : 'Telegram Phone Number'}:
-                  </label>
-                  <input
-                    type="tel"
-                    className={`${styles.formInput} ${validationErrors.contact ? styles.formInputError : ''}`}
                     value={rentalForm.telegramPhone}
                     onChange={(e) => handleFormChange('telegramPhone', e.target.value)}
                     placeholder={language === 'ru' ? '+66 XX XXX XXXX' : '+66 XX XXX XXXX'}
@@ -582,11 +809,11 @@ export default function ScooterDetailPage() {
                 
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>
-                    {language === 'ru' ? 'Номер телефона WhatsApp' : 'WhatsApp Phone Number'}:
+                  {language === 'ru' ? 'Телефон WhatsApp' : 'WhatsApp Phone'}:
                   </label>
                   <input
                     type="tel"
-                    className={`${styles.formInput} ${validationErrors.contact ? styles.formInputError : ''}`}
+                  className={styles.formInput}
                     value={rentalForm.whatsappPhone}
                     onChange={(e) => handleFormChange('whatsappPhone', e.target.value)}
                     placeholder={language === 'ru' ? '+66 XX XXX XXXX' : '+66 XX XXX XXXX'}
@@ -598,21 +825,7 @@ export default function ScooterDetailPage() {
                     {validationErrors.contact}
                   </div>
                 )}
-              </div>
-
-              {/* Адрес доставки */}
-              {/* <div className={styles.formGroup}>
-                <label className={styles.formLabel}>
-                  {language === 'ru' ? 'Email' : 'Email Address'}:
-                </label>
-                <input
-                  type="email"
-                  className={styles.formInput}
-                  value={rentalForm.email}
-                  onChange={(e) => handleFormChange('email', e.target.value)}
-                  placeholder="example@email.com"
-                />
-              </div> */}
+              
               {deliveryLocation !== 'self-pickup' && (
                 <div className={styles.formSection}>
                   <h4 className={styles.formSectionTitle}>
@@ -644,7 +857,7 @@ export default function ScooterDetailPage() {
             {/* Confirm Button */}
             <button 
               className={styles.confirmButton}
-              onClick={handleConfirmBooking}
+              onClick={handleCheckAvailability}
               disabled={loading}
             >
               {loading ? (
@@ -658,6 +871,36 @@ export default function ScooterDetailPage() {
             </button>
           </div>
         </div>
+      </div>
+      
+      {/* Загрузочный экран после бронирования */}
+      {showLoadingAfterBooking && (
+        <div className={stylesLoad.loadingOverlay}>
+        <div className={stylesLoad.loadingContainer}>
+          <div className={stylesLoad.loadingSpinner}></div>
+          <p className={stylesLoad.loadingText}>
+            {language === 'ru' ? 'Обрабатываем ваше бронирование...' : 'Processing your booking...'}
+          </p>
+        </div>
+      </div>
+      )}
+
+      {/* Модальное окно успешного бронирования */}
+      <BookingSuccessModal
+        isOpen={showSuccessModal}
+        onClose={() => {
+          setShowSuccessModal(false);
+          // Дополнительная логика при закрытии (если нужна)
+        }}
+        bookingInfo={bookingInfo}
+      />
+
+      {/* Модальное окно недоступности скутера */}
+      <ScooterUnavailableModal
+        isOpen={showUnavailableModal}
+        onClose={() => setShowUnavailableModal(false)}
+        language={language}
+      />
       </div>
     </div>
   );

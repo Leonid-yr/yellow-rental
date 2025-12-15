@@ -10,7 +10,7 @@ export default async function handler(req, res) {
 
     // Проверяем, передан ли ID
     if (!id) {
-      console.log('❌ No ID provided in request');
+      // console.log('❌ No ID provided in request');
       return res.status(400).json({
         success: false,
         message: 'ID parameter is required',
@@ -18,14 +18,14 @@ export default async function handler(req, res) {
       });
     }
 
-    console.log('🔍 Fetching bike from Firebase with ID:', id);
+    // console.log('🔍 Fetching bike from Firebase with ID:', id);
     
     // Получаем конкретный документ по ID
     const bikeDoc = await adminDb.collection('bikes').doc(id).get();
     
     // Проверяем, существует ли документ
     if (!bikeDoc.exists) {
-      console.log('❌ Bike not found with ID:', id);
+      // console.log('❌ Bike not found with ID:', id);
       return res.status(404).json({
         success: false,
         message: 'Bike not found',
@@ -39,7 +39,7 @@ export default async function handler(req, res) {
       ...bikeDoc.data()
     };
 
-    console.log('✅ Retrieved bike from Firebase:', bikeData);
+    // console.log('✅ Retrieved bike from Firebase:', bikeData);
     
     return res.status(200).json({
       success: true,

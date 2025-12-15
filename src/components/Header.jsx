@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
-import { Calendar, Clock, MapPin, Menu, X, Search } from 'lucide-react';
+import { Calendar, Clock, MapPin, Menu, X, Search, ChevronDown, Check } from 'lucide-react';
 import DatePicker from './DatePicker';
 import TimePicker from './TimePicker';
 import LocationPicker from './LocationPicker';
@@ -12,9 +12,14 @@ import LanguageSwitcher from './LanguageSwitcher';
 import { api } from '../utils/api';
 import Link from 'next/link';
 import styles from './Header.module.css';
+import Image from 'next/image';
+
+const BRAND_STORAGE_KEY = 'yellowRentalSearchBrand';
+const MODEL_STORAGE_KEY = 'yellowRentalSearchModel';
+const COLOR_STORAGE_KEY = 'yellowRentalSearchColor';
 
 const Header = () => {
-  const { language } = useLanguage();
+  const { language, changeLanguage } = useLanguage();
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [startDate, setStartDate] = useState(null);
@@ -24,6 +29,8 @@ const Header = () => {
   const [deliveryLocation, setDeliveryLocation] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isLanguageDropdownOpen, setIsLanguageDropdownOpen] = useState(false);
+  const languageDropdownRef = useRef(null);
 
   // Цены доставки для каждой локации
   const deliveryPrices = {
@@ -76,7 +83,7 @@ const Header = () => {
 
   // Извлекаем параметры из URL когда пользователь на странице scooters
   useEffect(() => {
-    if (router.isReady && router.pathname === '/scooters') {
+    if (router.isReady && router.pathname === '/scooter') {
       const { startDate: urlStartDate, endDate: urlEndDate, startTime: urlStartTime, endTime: urlEndTime, deliveryLocation: urlDeliveryLocation } = router.query;
       
       console.log('🔍 URL parameters:', { urlStartDate, urlEndDate, urlStartTime, urlEndTime, urlDeliveryLocation });
@@ -122,6 +129,26 @@ const Header = () => {
 
   const isFormValid = startDate && endDate && startTime && endTime && deliveryLocation;
 
+  // Функция для закрытия мобильного меню
+  const closeMobileMenu = () => {
+    setIsMenuOpen(false);
+    setIsLanguageDropdownOpen(false);
+  };
+
+  // Обработчик клика вне выпадающего меню языка
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (languageDropdownRef.current && !languageDropdownRef.current.contains(event.target)) {
+        setIsLanguageDropdownOpen(false);
+      }
+    };
+
+    if (isLanguageDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => document.removeEventListener('mousedown', handleClickOutside);
+    }
+  }, [isLanguageDropdownOpen]);
+
   const handleSearch = async () => {
     if (!isFormValid) {
       console.log('❌ Form is not valid - missing required fields');
@@ -131,13 +158,15 @@ const Header = () => {
     setIsLoading(true);
     
     try {
-      console.log('🔍 Starting search with filters:', {
-        startDate: startDate?.toISOString(),
-        endDate: endDate?.toISOString(),
-        startTime,
-        endTime,
-        deliveryLocation
-      });
+      let storedBrand = null;
+      let storedModel = null;
+      let storedColor = null;
+
+      if (typeof window !== 'undefined') {
+        storedBrand = localStorage.getItem(BRAND_STORAGE_KEY);
+        storedModel = localStorage.getItem(MODEL_STORAGE_KEY);
+        storedColor = localStorage.getItem(COLOR_STORAGE_KEY);
+      }
 
       const searchParams = new URLSearchParams({
         startDate: startDate?.toISOString(),
@@ -148,26 +177,44 @@ const Header = () => {
         deliveryPrice: deliveryPrices[deliveryLocation] || 0
       });
 
-      window.location.href = `/scooters?${searchParams.toString()}`;
+      if (storedBrand) {
+        searchParams.set('brand', storedBrand);
+      }
+
+      if (storedModel) {
+        searchParams.set('model', storedModel);
+      }
+
+      if (storedColor) {
+        searchParams.set('color', storedColor);
+      }
+
+      // Используем router.push с текущей локалью
+      await router.push(`/scooter?${searchParams.toString()}`);
+      
+      // Сбрасываем loading после начала перехода
+      setIsLoading(false);
 
     } catch (error) {
       console.error('❌ Error during search:', error);
-    } finally {
       setIsLoading(false);
     }
   };
 
   return (
     <header className={styles.header}>
-      <div className={styles.container}>
+      <div className={styles.container} style={{paddingBottom: router.pathname === '/scooters' ? '1rem' : '0'}}>
         {/* Top Bar */}
         <div className={styles.topBar}>
           {/* Logo */}
           <Link href="/" className={styles.logoLink}>
             <div className={styles.logoContainer}>
-              <img 
+              <Image
                 src="/logo_yr.png" 
                 alt="Yellow Rental Logo" 
+                width={50}
+                height={50}
+                quality={25}
                 className={styles.logoImage}
               />
               <div className={styles.logoText}>
@@ -179,18 +226,18 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className={styles.desktopNav}>
-            <a href="#home" className={styles.navLink}>
-              {getTranslation(language, 'home')}
-            </a>
-            <a href="#scooters" className={styles.navLink}>
+            <Link href="/scooters" className={`${styles.navLink} ${router.pathname === '/scooters' ? styles.navLinkActive : ''}`}>
               {getTranslation(language, 'scooters')}
-            </a>
-            <a href="#locations" className={styles.navLink}>
-              {getTranslation(language, 'locations')}
-            </a>
-            <a href="#contact" className={styles.navLink}>
+            </Link>
+            <Link href="/cars" className={`${styles.navLink} ${router.pathname === '/cars' ? styles.navLinkActive : ''}`}>
+              {language === 'ru' ? 'Автомобили' : 'Cars'}
+            </Link>
+            <Link href="/playstation" className={`${styles.navLink} ${router.pathname === '/playstation' ? styles.navLinkActive : ''}`}>
+              PlayStation 5
+            </Link>
+            <Link href="/contacts" className={`${styles.navLink} ${router.pathname === '/contacts' ? styles.navLinkActive : ''}`}>
               {getTranslation(language, 'contact')}
-            </a>
+            </Link>
             <LanguageSwitcher />
           </nav>
           <button 
@@ -212,7 +259,8 @@ const Header = () => {
           </button> */}
         </div>
 
-        {/* Booking Form */}
+        {/* Booking Form - только на главной странице */}
+        {(router.pathname === '/scooters' || router.pathname === '/scooter') && (
         <div className={styles.bookingForm}>
           {/* Sales Title */}
           <div className={styles.salesTitle}>
@@ -245,6 +293,20 @@ const Header = () => {
                 />
               </div>
 
+              {/* Pickup Time */}
+              <div className={styles.formField}>
+                <label className={styles.fieldLabel}>
+                  <Clock size={16} className={styles.labelIcon} />
+                  <span>{getTranslation(language, 'pickupTime')}</span>
+                </label>
+                <TimePicker
+                  value={startTime}
+                  onChange={setStartTime}
+                  className={styles.inputField}
+                  placeholder={language === 'ru' ? 'Начало' : 'Start'}
+                />
+              </div>
+
               {/* Return Date */}
               <div className={styles.formField}>
                 <label className={styles.fieldLabel}>
@@ -260,20 +322,6 @@ const Header = () => {
                   otherDate={startDate}
                   isStartDate={false}
                   side="right"
-                />
-              </div>
-
-              {/* Pickup Time */}
-              <div className={styles.formField}>
-                <label className={styles.fieldLabel}>
-                  <Clock size={16} className={styles.labelIcon} />
-                  <span>{getTranslation(language, 'pickupTime')}</span>
-                </label>
-                <TimePicker
-                  value={startTime}
-                  onChange={setStartTime}
-                  className={styles.inputField}
-                  placeholder={language === 'ru' ? 'Начало' : 'Start'}
                 />
               </div>
 
@@ -332,25 +380,55 @@ const Header = () => {
             </div>
           </div>
         </div>
+        )}
 
         {/* Mobile Menu */}
         {isMenuOpen && (
           <div className={styles.mobileMenu}>
             <nav className={styles.mobileNav}>
-              <a href="#home" className={styles.mobileNavLink}>
-                {getTranslation(language, 'home')}
-              </a>
-              <a href="#scooters" className={styles.mobileNavLink}>
+              <Link href="/scooters" className={`${styles.mobileNavLink} ${router.pathname === '/scooters' ? styles.mobileNavLinkActive : ''}`} onClick={closeMobileMenu}>
                 {getTranslation(language, 'scooters')}
-              </a>
-              <a href="#locations" className={styles.mobileNavLink}>
-                {getTranslation(language, 'locations')}
-              </a>
-              <a href="#contact" className={styles.mobileNavLink}>
+              </Link>
+              <Link href="/cars" className={`${styles.mobileNavLink} ${router.pathname === '/cars' ? styles.mobileNavLinkActive : ''}`} onClick={closeMobileMenu}>
+                {language === 'ru' ? 'Автомобили' : 'Cars'}
+              </Link>
+              <Link href="/playstation" className={`${styles.mobileNavLink} ${router.pathname === '/playstation' ? styles.mobileNavLinkActive : ''}`} onClick={closeMobileMenu}>
+                PlayStation 5
+              </Link>
+              <Link href="/contacts" className={`${styles.mobileNavLink} ${router.pathname === '/contacts' ? styles.mobileNavLinkActive : ''}`} onClick={closeMobileMenu}>
                 {getTranslation(language, 'contact')}
-              </a>
-              <div className={styles.languageSwitcherContainer}>
-                <LanguageSwitcher />
+              </Link>
+              <div className={styles.mobileLanguageToggleContainer} ref={languageDropdownRef}>
+                <button
+                  onClick={() => setIsLanguageDropdownOpen(!isLanguageDropdownOpen)}
+                  className={`${styles.mobileLanguageToggle} ${isLanguageDropdownOpen ? styles.mobileLanguageToggleActive : ''}`}
+                >
+                  <span className={styles.mobileLanguageFlag}>
+                    {language === 'en' ? '🇺🇸' : '🇷🇺'}
+                  </span>
+                  <span className={styles.mobileLanguageCode}>
+                    {language === 'en' ? 'en' : 'ru'}
+                  </span>
+                  <ChevronDown className={`${styles.mobileLanguageChevron} ${isLanguageDropdownOpen ? styles.mobileLanguageChevronRotated : ''}`} />
+                </button>
+                {isLanguageDropdownOpen && (
+                  <button
+                    onClick={() => {
+                      const newLanguage = language === 'en' ? 'ru' : 'en';
+                      changeLanguage(newLanguage);
+                      setIsLanguageDropdownOpen(false);
+                      closeMobileMenu();
+                    }}
+                    className={styles.mobileLanguageToggleSecond}
+                  >
+                    <span className={styles.mobileLanguageFlag}>
+                      {language === 'en' ? '🇷🇺' : '🇺🇸'}
+                    </span>
+                    <span className={styles.mobileLanguageCode}>
+                      {language === 'en' ? 'ru' : 'en'}
+                    </span>
+                  </button>
+                )}
               </div>
             </nav>
           </div>

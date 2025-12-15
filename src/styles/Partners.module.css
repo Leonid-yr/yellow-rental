@@ -1,0 +1,88 @@
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.infoCard {
+  background-color: var(--color-bg-primary);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+  padding: 2rem;
+  border: 1px solid rgba(31, 41, 55, 0.1);
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--color-text-primary);
+}
+
+.list li {
+  position: relative;
+  padding-left: 2rem;
+  line-height: 1.6;
+}
+
+.list li::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 0.6rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  box-shadow: 0 2px 8px rgba(20, 184, 166, 0.5);
+}
+
+.ctaArea {
+  margin-top: 1.5rem;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.5rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  color: #ffffff;
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary-dark));
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+@media (min-width: 768px) {
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+  .infoCard {
+    padding: 2.5rem;
+  }
+}
+
+
+
+
+

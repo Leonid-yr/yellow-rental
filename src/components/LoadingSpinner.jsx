@@ -1,10 +1,52 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import styles from './LoadingSpinner.module.css';
 
-const LoadingSpinner = ({ message = null }) => {
+const LoadingSpinner = ({ message = null, isOpen }) => {
   const { language } = useLanguage();
+
+  // Блокируем скроллинг body при активации LoadingSpinner
+  useEffect(() => {
+    if (isOpen) {
+      // Сохраняем текущую позицию прокрутки и активный элемент
+      // scrollPositionRef.current = window.pageYOffset || document.documentElement.scrollTop;
+      // activeElementRef.current = document.activeElement;
+      
+      // Блокируем прокрутку
+      document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      // document.body.style.top = `-${scrollPositionRef.current}px`;
+      document.body.style.width = '100%';
+    } else {
+      // Восстанавливаем прокрутку
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      
+      // Восстанавливаем позицию скролла без анимации
+      window.scrollTo({
+        top: scrollPositionRef.current,
+        left: 0,
+        behavior: 'instant'
+      });
+      
+      // Убираем фокус с активного элемента, чтобы предотвратить скроллинг
+      if (activeElementRef.current) {
+        activeElementRef.current.blur();
+      }
+    }
+
+    // Очистка при размонтировании
+    return () => {
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+    };
+  }, [isOpen]);
 
   const defaultMessage = language === 'ru' 
     ? 'Загрузка...' 

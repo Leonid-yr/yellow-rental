@@ -11,6 +11,33 @@ const ScooterFilters = ({
   currentSort = {}
 }) => {
   const { language } = useLanguage();
+
+  // Функция для перевода и форматирования цветов
+  const getColorDisplay = (color) => {
+    if (!color) return 'N/A';
+    const colorMap = {
+      'red': { ru: 'Красный', en: 'Red' },
+      'blue': { ru: 'Синий', en: 'Blue' },
+      'green': { ru: 'Зеленый', en: 'Green' },
+      'black': { ru: 'Черный', en: 'Black' },
+      'white': { ru: 'Белый', en: 'White' },
+      'yellow': { ru: 'Желтый', en: 'Yellow' },
+      'orange': { ru: 'Оранжевый', en: 'Orange' },
+      'purple': { ru: 'Фиолетовый', en: 'Purple' },
+      'pink': { ru: 'Розовый', en: 'Pink' },
+      'gray': { ru: 'Серый', en: 'Gray' },
+      'grey': { ru: 'Серый', en: 'Gray' },
+      'brown': { ru: 'Коричневый', en: 'Brown' },
+      'silver': { ru: 'Серебристый', en: 'Silver' },
+      'gold': { ru: 'Золотой', en: 'Gold' }
+    };
+    const normalizedColor = color.toLowerCase();
+    const translation = colorMap[normalizedColor];
+    if (translation) {
+      return translation[language] || translation.ru;
+    }
+    return color.charAt(0).toUpperCase() + color.slice(1).toLowerCase();
+  };
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [filters, setFilters] = useState({
     class: '',
@@ -154,15 +181,32 @@ const ScooterFilters = ({
   const uniqueColors = getUniqueValues('color');
   const uniqueClasses = getUniqueValues('class');
 
+  // Синхронизируем внутренние фильтры с внешними
+  useEffect(() => {
+    setFilters(prev => ({
+      ...prev,
+      ...currentFilters
+    }));
+  }, [currentFilters]);
+
   // Применяем фильтры при изменении
   useEffect(() => {
-    onFiltersChange(filters);
-  }, [filters, onFiltersChange]);
+    console.log("ПРОВЕРЯЕМ НА ЗАКЦИКЛИВАНИЕ!!!!!!")
+    // Проверяем, что фильтры действительно изменились
+    const filtersChanged = JSON.stringify(filters) !== JSON.stringify(currentFilters);
+    if (filtersChanged) {
+      onFiltersChange(filters);
+    }
+  }, [filters, currentFilters]); // Добавляем currentFilters для сравнения
 
   // Применяем сортировку при изменении
   useEffect(() => {
-    onSortChange(sort);
-  }, [sort, onSortChange]);
+    // Проверяем, что сортировка действительно изменилась
+    const sortChanged = JSON.stringify(sort) !== JSON.stringify(currentSort);
+    if (sortChanged) {
+      onSortChange(sort);
+    }
+  }, [sort, currentSort]); // Добавляем currentSort для сравнения
 
   const handleFilterChange = (field, value) => {
     setFilters(prev => ({
@@ -173,19 +217,22 @@ const ScooterFilters = ({
 
   const handleSortChange = (field) => {
     setSort(prev => {
+      let newSort;
       if (prev.field === field) {
         // Переключаем направление сортировки
-        return {
+        newSort = {
           field,
           direction: prev.direction === 'asc' ? 'desc' : 'asc'
         };
       } else {
-        // Новая сортировка по умолчанию по возрастанию
-        return {
+        // Новая сортировка по умолчанию по убыванию для первого клика
+        newSort = {
           field,
-          direction: 'asc'
+          direction: 'desc'
         };
       }
+      
+      return newSort;
     });
   };
 
@@ -313,7 +360,7 @@ const ScooterFilters = ({
               </label>
               {renderFilterDropdown(
                 'color',
-                uniqueColors.map(color => ({ value: color, label: color })),
+                uniqueColors.map(color => ({ value: color, label: getColorDisplay(color) })),
                 language === 'ru' ? 'Все цвета' : 'All colors'
               )}
             </div>
@@ -342,6 +389,8 @@ const ScooterFilters = ({
             let displayValue = value;
             if (key === 'volume') {
               displayValue = `${value}cc`;
+            } else if (key === 'color') {
+              displayValue = getColorDisplay(value);
             }
             
             return (

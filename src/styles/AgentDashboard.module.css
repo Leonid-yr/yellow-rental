@@ -1,0 +1,193 @@
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.userInfo {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.userEmail {
+  color: var(--color-text-primary);
+}
+
+.logoutBtn {
+  background: #fff;
+  color: var(--color-text-primary);
+  border: 2px solid var(--color-border-primary);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logoutBtn:hover {
+  background: var(--color-bg-secondary);
+}
+
+.card {
+  background-color: var(--color-bg-primary);
+  border-radius: 1rem;
+  border: 1px solid var(--color-border-primary);
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  padding: 1.5rem;
+}
+
+.cardTitle {
+  margin: 0 0 1rem 0;
+  color: var(--color-text-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.linksGrid {
+  display: grid;
+  gap: 1rem;
+}
+
+.linkItem {}
+
+.linkLabelWrapper {
+  margin-bottom: 0.5rem;
+}
+
+.linkLabel {
+  color: var(--color-text-primary);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.linkInfo {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.linkRow {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.5rem;
+}
+
+.linkInput {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  border: 2px solid var(--color-border-primary);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--color-text-primary);
+}
+
+.qrBtn {
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  border: 2px solid var(--color-border-primary);
+  background: #fff;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qrBtn:hover {
+  border-color: var(--color-primary);
+  background: var(--color-bg-secondary);
+}
+
+.copyBtn {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: none;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copyBtn:hover {
+  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary-dark));
+}
+
+.cardHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.actionsRow {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.requestPayoutBtn {
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.75rem;
+  border: none;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.totalBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.totalLabel {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.totalValue {
+  color: var(--color-text-primary);
+  font-weight: 800;
+}
+
+.tableWrapper {
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table th, .table td {
+  text-align: left;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--color-border-primary);
+  color: var(--color-text-primary);
+}
+
+.table thead th {
+  color: var(--color-text-secondary);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .cardHeaderRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .totalBox {
+    margin-top: 0.25rem;
+  }
+}
+
+

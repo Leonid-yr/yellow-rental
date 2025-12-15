@@ -1,0 +1,427 @@
+.chartsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.chartWrapper {
+  width: 100%;
+  max-width: 100%;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.chartWrapper:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.chartTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.chartContainer {
+  width: 100%;
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  padding-bottom: 2rem;
+  position: relative;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.chartScrollWrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.chartResponsive {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .chartResponsive {
+    height: 260px !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .chartResponsive {
+    /* height: 220px !important; */
+    max-width: 100% !important;
+    /* background-color: red; */
+  }
+}
+
+/* Hide Y-axis label on mobile */
+.yAxis :global(.recharts-label) {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .yAxis :global(.recharts-label) {
+    display: none;
+  }
+}
+
+/* Custom active bar styling - replace gray highlight with beautiful effect */
+.airTempChart :global(.recharts-active-bar),
+.waterTempChart :global(.recharts-active-bar),
+.precipitationChart :global(.recharts-active-bar) {
+  fill: transparent !important;
+  opacity: 0 !important;
+}
+
+/* Custom bar hover and active effect */
+.airTempChart :global(.recharts-bar-rectangle),
+.waterTempChart :global(.recharts-bar-rectangle),
+.precipitationChart :global(.recharts-bar-rectangle) {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+/* Hover effect for bars */
+.airTempChart :global(.recharts-bar-rectangle:hover),
+.waterTempChart :global(.recharts-bar-rectangle:hover),
+.precipitationChart :global(.recharts-bar-rectangle:hover) {
+  filter: brightness(1.2) saturate(1.3);
+  opacity: 0.9;
+}
+
+/* Active state - when tooltip is shown */
+.airTempChart :global(.recharts-bar-rectangle[fill*="#ef4444"]:hover),
+.airTempChart :global(.recharts-bar-rectangle[fill*="colorMaxTemp"]:hover) {
+  filter: brightness(1.25) saturate(1.4) drop-shadow(0 4px 12px rgba(239, 68, 68, 0.5));
+}
+
+.airTempChart :global(.recharts-bar-rectangle[fill*="#3b82f6"]:hover),
+.airTempChart :global(.recharts-bar-rectangle[fill*="colorMinTemp"]:hover) {
+  filter: brightness(1.25) saturate(1.4) drop-shadow(0 4px 12px rgba(59, 130, 246, 0.5));
+}
+
+.waterTempChart :global(.recharts-bar-rectangle[fill*="#14b8a6"]:hover),
+.waterTempChart :global(.recharts-bar-rectangle[fill*="colorWaterTemp"]:hover) {
+  filter: brightness(1.25) saturate(1.4) drop-shadow(0 4px 12px rgba(20, 184, 166, 0.5));
+}
+
+.precipitationChart :global(.recharts-bar-rectangle[fill*="#8b5cf6"]:hover),
+.precipitationChart :global(.recharts-bar-rectangle[fill*="colorPrecipitation"]:hover) {
+  filter: brightness(1.25) saturate(1.4) drop-shadow(0 4px 12px rgba(139, 92, 246, 0.5));
+}
+
+.tooltip {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(20, 184, 166, 0.2);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.tooltip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+}
+
+.tooltipHeader {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid rgba(20, 184, 166, 0.1);
+  font-family: 'Poppins', system-ui, sans-serif;
+  text-transform: capitalize;
+}
+
+.tooltipItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  font-family: 'Poppins', system-ui, sans-serif;
+  padding: 0.375rem 0.5rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.6);
+  transition: all 0.2s ease;
+}
+
+.tooltipItem:last-child {
+  margin-bottom: 0;
+}
+
+.tooltipItem:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateX(2px);
+}
+
+.tooltipDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.tooltipLabel {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.tooltipValue {
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  font-weight: 700;
+  margin-left: auto;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.legendDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legendText {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .chartsContainer {
+    gap: 2rem;
+  }
+
+  .chartWrapper {
+    padding: 1.5rem 1rem;
+    overflow: visible;
+  }
+
+  .chartTitle {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .chartContainer {
+    padding: 0.75rem 0.5rem;
+    padding-bottom: 2rem;
+    overflow: visible;
+  }
+
+  .chartScrollWrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+  }
+
+  /* Reduce chart margins on mobile */
+  .airTempChart :global(.recharts-wrapper),
+  .waterTempChart :global(.recharts-wrapper),
+  .precipitationChart :global(.recharts-wrapper) {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Ensure chart content doesn't overflow */
+  .airTempChart :global(.recharts-surface),
+  .waterTempChart :global(.recharts-surface),
+  .precipitationChart :global(.recharts-surface) {
+    max-width: 100% !important;
+    overflow: visible;
+  }
+
+  /* Smaller font sizes for axes */
+  .xAxis :global(.recharts-cartesian-axis-tick text),
+  .yAxis :global(.recharts-cartesian-axis-tick text) {
+    font-size: 10px !important;
+  }
+
+  .legend {
+    gap: 1rem;
+    font-size: 0.8125rem;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .legendText {
+    font-size: 0.8125rem;
+  }
+
+  .tooltip {
+    padding: 0.75rem 1rem;
+  }
+
+  .tooltipHeader {
+    font-size: 0.875rem;
+    margin-bottom: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+
+  .tooltipItem {
+    padding: 0.25rem 0.375rem;
+    gap: 0.5rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .tooltipDot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .tooltipLabel {
+    font-size: 0.8125rem;
+  }
+
+  .tooltipValue {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chartsContainer {
+    gap: 1.5rem;
+  }
+
+  .chartWrapper {
+    padding: 1rem 0.5rem;
+    overflow: visible;
+  }
+
+  .chartTitle {
+    font-size: 1.125rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .chartContainer {
+    padding: 0.5rem 0.375rem;
+    padding-bottom: 1.25rem;
+    overflow: hidden;
+  }
+
+  .chartScrollWrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  /* Even smaller margins on small mobile */
+  .airTempChart :global(.recharts-wrapper),
+  .waterTempChart :global(.recharts-wrapper),
+  .precipitationChart :global(.recharts-wrapper) {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Ensure chart content doesn't overflow on small screens */
+  .airTempChart :global(.recharts-surface),
+  .waterTempChart :global(.recharts-surface),
+  .precipitationChart :global(.recharts-surface) {
+    max-width: 100% !important;
+    overflow: visible;
+  }
+
+  /* Reduce bottom margin for XAxis to prevent overflow */
+  .airTempChart :global(.recharts-cartesian-axis),
+  .waterTempChart :global(.recharts-cartesian-axis),
+  .precipitationChart :global(.recharts-cartesian-axis) {
+    overflow: visible;
+  }
+
+  /* Even smaller font sizes */
+  .xAxis :global(.recharts-cartesian-axis-tick text),
+  .yAxis :global(.recharts-cartesian-axis-tick text) {
+    font-size: 9px !important;
+  }
+
+  .legend {
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    margin-top: 0.375rem;
+    padding-top: 0.375rem;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .legendText {
+    font-size: 0.75rem;
+  }
+
+  .legendDot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .tooltip {
+    padding: 0.625rem 0.875rem;
+  }
+
+  .tooltipHeader {
+    font-size: 0.8125rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .tooltipItem {
+    padding: 0.25rem 0.375rem;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .tooltipLabel,
+  .tooltipValue {
+    font-size: 0.75rem;
+  }
+}

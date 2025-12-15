@@ -1,0 +1,9 @@
+# Robots.txt для Yellow Rental
+
+# Разрешаем всем роботам доступ по умолчанию
+User-agent: *
+Allow: /
+
+# Указываем путь к карте сайта
+Sitemap: https://yellow-rental.com/sitemap.xml
+

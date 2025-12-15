@@ -6,7 +6,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { getTranslation } from '../locales/translations';
 import styles from './LanguageSwitcher.module.css';
 
-const LanguageSwitcher = () => {
+const LanguageSwitcher = ({ onLanguageChange }) => {
   const { language, changeLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -32,6 +32,10 @@ const LanguageSwitcher = () => {
   const handleLanguageChange = (langCode) => {
     changeLanguage(langCode);
     setIsOpen(false);
+    // Вызываем callback для закрытия мобильного меню
+    if (onLanguageChange) {
+      onLanguageChange();
+    }
   };
 
   return (

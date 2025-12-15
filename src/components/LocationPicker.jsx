@@ -36,13 +36,14 @@ const LocationPicker = ({ value, onChange, options, className, placeholder }) =>
         <span className={value ? styles.selectedText : styles.placeholderText}>
           {selectedOption ? selectedOption.label : placeholder}
         </span>
-        <ChevronDown className={`${styles.mapIcon} ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown strokeWidth={1.5} className={`${styles.mapIcon} ${isOpen ? styles.chevronRotated : ''}`} />
       </button>
 
       {isOpen && (
         <div className={styles.dropdown}>
           {options.map((option) => (
             <button
+              type="button"
               key={option.value}
               onClick={() => handleLocationSelect(option.value)}
               className={`${styles.locationOption} ${value === option.value ? styles.locationOptionSelected : ''}`}

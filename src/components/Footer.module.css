@@ -76,8 +76,13 @@
 }
 
 .footerLink:hover {
-  color: #d97706;
+  color: var(--color-primary);
   text-decoration: none;
+}
+
+.footerLinkActive {
+  color: var(--color-primary) !important;
+  font-weight: 600;
 }
 
 .backToTopSection {

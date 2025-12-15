@@ -9,6 +9,7 @@
  */
  export const countPrice = (startDate, endDate, allPeriods) => {
   if (!startDate || !endDate || !allPeriods || allPeriods.length === 0) return 0;
+  // console.log('🧮 Рассчитываем цену для периода:', { startDate, endDate, allPeriods });
 
   const start = new Date(startDate);
   const end = new Date(endDate);
@@ -154,12 +155,12 @@ const calculateForDays = (days, period) => {
  * @returns {number|null} - Рассчитанная цена или null если нет данных о ценах
  */
 export const calculateScooterPrice = (priceData, days) => {
-  console.log('🧮 Calculating scooter price:', {
-    priceData,
-    days,
-    hasPriceData: !!priceData,
-    hasAddReservation: !!(priceData?.addReservation)
-  });
+  // console.log('🧮 Calculating scooter price:', {
+  //   priceData,
+  //   days,
+  //   hasPriceData: !!priceData,
+  //   hasAddReservation: !!(priceData?.addReservation)
+  // });
   
   if (!priceData || !priceData.addReservation || !days) {
     // console.log('❌ Missing data for price calculation');
@@ -178,7 +179,7 @@ export const calculateScooterPrice = (priceData, days) => {
     }
   );
   
-  console.log('✅ Calculated price:', result);
+  // console.log('✅ Calculated price:', result);
   return roundToFifty(result);
 };
 
@@ -234,6 +235,6 @@ export const simpleCountPrice = (daysStr, priceDayStr, priceWeekStr, priceTwoWee
     pricetwoweek: priceTwoWeek,
     pricemonth: priceMonth
   });
-  console.log("РЕЗУЛЬТАТ КАЛЬКУЛИРОВАНИЯ",result)
+  // console.log("РЕЗУЛЬТАТ КАЛЬКУЛИРОВАНИЯ",result)
   return roundToFifty(result);
 };

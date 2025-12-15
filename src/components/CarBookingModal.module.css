@@ -1,0 +1,219 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 1rem;
+  /* Дополнительная блокировка скроллинга */
+  overflow: hidden;
+  touch-action: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+.modal {
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1.5rem 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border-primary);
+  margin-bottom: 1.5rem;
+}
+
+.modalTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--color-text-secondary);
+  transition: all 0.2s ease;
+}
+
+.closeButton:hover {
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.modalContent {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+}
+
+.carInfo {
+  margin-bottom: 2rem;
+}
+
+.carName {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin: 0 0 1rem 0;
+}
+
+.bookingText {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.contactsSection {
+  margin-bottom: 1rem;
+}
+
+.contactsTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 1rem 0;
+}
+
+.contactsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.contactCard {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: 0.75rem;
+  text-decoration: none;
+  color: var(--color-text-primary);
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--contact-color);
+}
+
+.contactCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.1);
+  border-color: var(--contact-color);
+}
+
+.contactIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--contact-color);
+  color: white;
+  border-radius: 0.5rem;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.contactInfo {
+  flex: 1;
+}
+
+.contactName {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 0.25rem 0;
+}
+
+.contactDescription {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .overlay {
+    padding: 0.5rem;
+  }
+
+  .modal {
+    max-height: 95vh;
+  }
+
+  /* .modalHeader {
+    padding: 1rem 1rem 0 1rem;
+    margin-bottom: 1rem;
+  } */
+
+  .modalTitle {
+    font-size: 1.25rem;
+  }
+
+  /* .modalContent {
+    padding: 0 1rem 1rem 1rem;
+  } */
+
+  .contactsGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .contactCard {
+    padding: 0.75rem;
+  }
+
+  .contactIcon {
+    width: 36px;
+    height: 36px;
+    margin-right: 0.75rem;
+  }
+
+  .contactName {
+    font-size: 0.9rem;
+  }
+
+  .contactDescription {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal {
+    margin: 0.5rem;
+    max-height: calc(100vh - 1rem);
+  }
+
+  /* .modalHeader {
+    padding: 0.75rem 0.75rem 0 0.75rem;
+  } */
+
+  /* .modalContent {
+    padding: 0 0.75rem 0.75rem 0.75rem;
+  } */
+
+  .carName {
+    font-size: 1.125rem;
+  }
+
+  .bookingText {
+    font-size: 0.9rem;
+  }
+}

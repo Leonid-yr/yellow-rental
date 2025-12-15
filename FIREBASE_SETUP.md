@@ -120,6 +120,29 @@ Before deploying to production:
 4. Configure custom domains if needed
 5. Set up monitoring and alerts
 
+**⚠️ IMPORTANT: Environment Variables in Production**
+
+Make sure to set all environment variables in your production environment (Vercel, Netlify, etc.):
+
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key_here
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.appspot.com  # ⚠️ CRITICAL - Must be set!
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=123456789
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=your_measurement_id
+```
+
+**How to get `storageBucket` value:**
+1. Go to Firebase Console
+2. Click "Storage" in the left sidebar
+3. Look for the bucket URL (e.g., `your-project.appspot.com`)
+4. Or go to Project Settings > Your apps > Config and copy the `storageBucket` value
+
+**Common error:** `Firebase Storage: No default bucket found`
+**Solution:** Make sure `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` is set in your production environment variables.
+
 ## Troubleshooting
 
 ### Common Issues:

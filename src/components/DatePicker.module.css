@@ -9,7 +9,7 @@
   width: 100%;
   text-align: left;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--color-border-primary);
+  border: 1px solid var(--color-border-primary);
   border-radius: 0.75rem;
   outline: none;
   transition: all 0.3s ease;
@@ -46,7 +46,7 @@
   top: 100%;
   left: 0;
   margin-top: 0.25rem;
-  width: 20rem;
+  width: 22rem;
   background-color: var(--color-bg-primary);
   border-radius: 0.75rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
@@ -57,36 +57,16 @@
 
 @media (max-width: 480px) {
   .calendar--left {
-    width: 20rem;
-    left: 80%;
+    width: 22rem;
+    left: 85%;
     transform: translateX(-50%);
     max-width: calc(100vw - 2rem);
   }
   .calendar--right {
-    width: 20rem;
-    right: 80%;
+    width: 22rem;
+    left: 85%;
     transform: translateX(-50%);
     max-width: calc(100vw - 2rem);
-  }
-}
-
-@media (max-width: 400px) {
-  .calendar {
-    width: 18rem;
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: calc(100vw - 1rem);
-    padding: 0.75rem;
-  }
-  
-  .dayButton {
-    width: 2rem;
-    height: 2rem;
-    font-size: 0.75rem;
-  }
-  
-  .monthTitle {
-    font-size: 1rem;
   }
 }
 
@@ -223,4 +203,23 @@
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-error);
+}
+@media (max-width: 400px) {
+  .calendar {
+    width: 18rem;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 1rem);
+    padding: 0.75rem;
+  }
+  
+  .dayButton {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.75rem;
+  }
+  
+  .monthTitle {
+    font-size: 1rem;
+  }
 }

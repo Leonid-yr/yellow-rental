@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext } from 'react';
+import { useRouter } from 'next/router';
 
 const LanguageContext = createContext();
 
@@ -13,34 +14,26 @@ export const useLanguage = () => {
 };
 
 export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState('en');
-
-  useEffect(() => {
-    // Check if user has a saved language preference
-    const savedLanguage = localStorage.getItem('language');
-    if (savedLanguage && (savedLanguage === 'en' || savedLanguage === 'ru')) {
-      setLanguage(savedLanguage);
-    } else {
-      // Try to detect user's browser language
-      const browserLanguage = navigator.language || navigator.userLanguage;
-      if (browserLanguage.startsWith('ru')) {
-        setLanguage('ru');
-      } else {
-        setLanguage('en');
-      }
-    }
-  }, []);
+  const router = useRouter();
+  const { locale, locales, defaultLocale } = router;
+  
+  // Используем locale из Next.js router
+  const language = locale || defaultLocale || 'ru';
 
   const changeLanguage = (newLanguage) => {
     if (newLanguage === 'en' || newLanguage === 'ru') {
-      setLanguage(newLanguage);
-      localStorage.setItem('language', newLanguage);
+      // Переключаем язык через роутер Next.js
+      const { pathname, asPath, query } = router;
+      router.push({ pathname, query }, asPath, { locale: newLanguage });
     }
   };
 
   const value = {
     language,
     changeLanguage,
+    locale,
+    locales,
+    defaultLocale,
   };
 
   return (

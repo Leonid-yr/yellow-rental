@@ -20,8 +20,7 @@ const TimePicker = ({ value, onChange, className, placeholder }) => {
   }, []);
 
   const timeSlots = [
-    '06:00', '07:00', '08:00', '09:00', '10:00', '11:00', '12:00',
-    '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'
+    '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'
   ];
 
   const handleTimeSelect = (time) => {
@@ -39,13 +38,14 @@ const TimePicker = ({ value, onChange, className, placeholder }) => {
         <span className={value ? styles.selectedText : styles.placeholderText}>
           {value || placeholder}
         </span>
-        <ChevronDown className={`${styles.clockIcon} ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown strokeWidth={1.5} className={`${styles.clockIcon} ${isOpen ? styles.chevronRotated : ''}`} />
       </button>
 
       {isOpen && (
         <div className={styles.dropdown}>
           {timeSlots.map((time) => (
             <button
+              type="button"
               key={time}
               onClick={() => handleTimeSelect(time)}
               className={`${styles.timeOption} ${value === time ? styles.timeOptionSelected : ''}`}

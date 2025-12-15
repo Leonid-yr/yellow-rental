@@ -1,0 +1,523 @@
+.aboutCard {
+  background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+  padding: 2.5rem;
+  border: 1px solid rgba(31, 41, 55, 0.1);
+  text-align: center;
+}
+
+.iconWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  border-radius: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 10px 20px rgba(20, 184, 166, 0.3);
+}
+
+.icon {
+  color: #ffffff;
+}
+
+.cardTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.cardText {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cardText:last-child {
+  margin-bottom: 0;
+}
+
+.programTabs {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+
+.tab {
+  flex: 1;
+  max-width: 300px;
+  padding: 1rem 2rem;
+  background: var(--color-bg-primary);
+  border: 2px solid var(--color-border-primary);
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.tab:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.2);
+}
+
+.tabActive {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  border-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(20, 184, 166, 0.3);
+}
+
+.tabActive:hover {
+  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary-dark));
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(20, 184, 166, 0.4);
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .programTabs {
+    flex-direction: column;
+  }
+
+  .tab {
+    max-width: 100%;
+  }
+}
+
+.termsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+.termsGrid1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .termsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .termsGrid1 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .termsGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.termCard {
+  background: var(--color-bg-primary);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  text-align: center;
+  border: 1px solid var(--color-border-primary);
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.termCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15), 0 10px 10px -5px rgba(0,0,0,0.1);
+}
+
+.termIcon {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.05));
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+}
+
+.termTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.termValue {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.termDescription {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.calculatorCard {
+  background: var(--color-bg-primary);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+  padding: 2rem;
+  border: 1px solid rgba(31, 41, 55, 0.1);
+}
+
+.calculatorHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+}
+
+.calculatorIcon {
+  color: var(--color-primary);
+}
+
+.calculatorTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.calculatorBody {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.inputGroup {
+  margin-bottom: 2rem;
+}
+
+.inputLabel {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-border-primary);
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  outline: none;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+.inputError {
+  border-color: #ef4444;
+}
+
+.inputError:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.inputHint {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.inputWarning {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #ef4444;
+  text-align: center;
+  font-weight: 600;
+}
+
+.resultsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .resultsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.resultCard {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(20, 184, 166, 0.2);
+}
+
+.resultLabel {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.resultValue {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.ctaCard {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+  border-radius: 1.5rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 20px 25px -5px rgba(20, 184, 166, 0.1);
+}
+
+.ctaTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.ctaText {
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 2rem;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  color: #ffffff;
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(20, 184, 166, 0.3);
+  text-decoration: none;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary-dark));
+  box-shadow: 0 15px 30px rgba(20, 184, 166, 0.4);
+  text-decoration: none;
+}
+
+/* Example Tabs (for Program 2 calculator) */
+.exampleTabs {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.exampleTab {
+  flex: 1;
+  max-width: 200px;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-bg-primary);
+  border: 2px solid var(--color-border-primary);
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.exampleTab:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.2);
+}
+
+.exampleTabActive {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  border-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(20, 184, 166, 0.3);
+}
+
+.exampleTabActive:hover {
+  background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary-dark));
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(20, 184, 166, 0.4);
+  color: #ffffff;
+}
+
+.exampleTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--color-border-primary);
+}
+
+.exampleTitle h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.exampleTitle svg {
+  color: var(--color-primary);
+}
+
+.exampleResults {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.exampleRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: rgba(20, 184, 166, 0.05);
+  border-radius: 0.75rem;
+  border: 1px solid rgba(20, 184, 166, 0.1);
+  transition: all 0.2s ease;
+}
+
+.exampleRow:hover {
+  background: rgba(20, 184, 166, 0.08);
+  border-color: rgba(20, 184, 166, 0.2);
+}
+
+@media (min-width: 640px) {
+  .exampleRow {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.exampleLabel {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .exampleLabel {
+    flex: 1;
+    text-align: left;
+  }
+}
+
+.exampleValue {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: right;
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+@media (max-width: 639px) {
+  .exampleValue {
+    text-align: left;
+  }
+}
+
+.exampleValueHighlight {
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  .exampleTabs {
+    flex-direction: column;
+  }
+
+  .exampleTab {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .aboutCard {
+    padding: 1.5rem;
+  }
+
+  .calculatorCard {
+    padding: 1.5rem;
+  }
+
+  .ctaCard {
+    padding: 2rem 1.5rem;
+  }
+
+  .ctaTitle {
+    font-size: 1.5rem;
+  }
+
+  .ctaText {
+    font-size: 1rem;
+  }
+
+  .exampleTitle h3 {
+    font-size: 1.125rem;
+  }
+
+  .exampleLabel {
+    font-size: 0.875rem;
+  }
+
+  .exampleValue {
+    font-size: 1rem;
+  }
+
+  .exampleValueHighlight {
+    font-size: 1.125rem;
+  }
+}
+

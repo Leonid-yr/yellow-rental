@@ -5,10 +5,15 @@ import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import styles from './DatePicker.module.css';
 
-const DatePicker = ({ selected, onChange, minDate, className, placeholderText, otherDate, isStartDate = true, side }) => {
+const DatePicker = ({ selected, onChange, minDate, className, placeholderText, otherDate, isStartDate = true, side, isPlaystation = false, disableValidation = false }) => {
   const { language } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
-  const [currentMonth, setCurrentMonth] = useState(selected || new Date());
+  const [currentMonth, setCurrentMonth] = useState(() => {
+    if (selected && selected instanceof Date && !isNaN(selected.getTime())) {
+      return selected;
+    }
+    return new Date();
+  });
   const [selectedDate, setSelectedDate] = useState(selected);
   const [validationMessage, setValidationMessage] = useState('');
   const datePickerRef = useRef(null);
@@ -34,17 +39,30 @@ const DatePicker = ({ selected, onChange, minDate, className, placeholderText, o
 
   // Синхронизируем внутреннее состояние с внешним пропом selected
   useEffect(() => {
-    setSelectedDate(selected);
-    if (selected) {
+    if (selected && selected instanceof Date && !isNaN(selected.getTime())) {
+      setSelectedDate(selected);
       setCurrentMonth(selected);
+    } else if (selected === null || selected === undefined) {
+      setSelectedDate(null);
     }
   }, [selected]);
 
+  // Helper функция для создания даты без часового пояса
+  const createDateWithoutTimezone = (year, month, day) => {
+    return new Date(year, month, day, 12, 0, 0, 0); // Устанавливаем время на полдень для избежания проблем с часовыми поясами
+  };
+
   const getDaysInMonth = (date) => {
+    // Проверяем, что date является объектом Date
+    if (!(date instanceof Date) || isNaN(date.getTime())) {
+      console.error('Invalid date passed to getDaysInMonth:', date);
+      return [];
+    }
+    
     const year = date.getFullYear();
     const month = date.getMonth();
-    const firstDay = new Date(year, month, 1);
-    const lastDay = new Date(year, month + 1, 0);
+    const firstDay = createDateWithoutTimezone(year, month, 1);
+    const lastDay = createDateWithoutTimezone(year, month + 1, 0);
     const daysInMonth = lastDay.getDate();
     const startingDay = firstDay.getDay();
     
@@ -57,7 +75,7 @@ const DatePicker = ({ selected, onChange, minDate, className, placeholderText, o
     
     // Add days of the month
     for (let i = 1; i <= daysInMonth; i++) {
-      days.push(new Date(year, month, i));
+      days.push(createDateWithoutTimezone(year, month, i));
     }
     
     return days;
@@ -74,10 +92,14 @@ const DatePicker = ({ selected, onChange, minDate, className, placeholderText, o
   const validateDateRange = (startDate, endDate) => {
     if (!startDate || !endDate) return { isValid: true, message: '' };
     
+    // Если валидация отключена, пропускаем проверки
+    if (disableValidation) return { isValid: true, message: '' };
+    
     const diffTime = Math.abs(endDate - startDate);
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     
-    if (diffDays < 5) {
+    // Проверяем минимальный срок только для скутеров (не для PlayStation)
+    if (!isPlaystation && diffDays < 5) {
       return {
         isValid: false,
         message: language === 'ru' 
@@ -98,17 +120,31 @@ const DatePicker = ({ selected, onChange, minDate, className, placeholderText, o
     return { isValid: true, message: '' };
   };
 
+  const normalizedMinDate = minDate && minDate instanceof Date && !isNaN(minDate.getTime())
+    ? createDateWithoutTimezone(minDate.getFullYear(), minDate.getMonth(), minDate.getDate())
+    : null;
+
   const handleDateSelect = (date) => {
-    if (minDate && date < minDate) return;
+    // Создаем нормализованную дату без проблем с часовым поясом
+    const normalizedDate = createDateWithoutTimezone(
+      date.getFullYear(), 
+      date.getMonth(), 
+      date.getDate()
+    );
+    
+    console.log('Original date:', date);
+    console.log('Normalized date:', normalizedDate);
+    
+    if (normalizedMinDate && normalizedDate < normalizedMinDate) return;
     
     let validation = { isValid: true, message: '' };
     
     if (isStartDate && otherDate) {
       // Если выбираем дату начала и есть дата окончания
-      validation = validateDateRange(date, otherDate);
+      validation = validateDateRange(normalizedDate, otherDate);
     } else if (!isStartDate && otherDate) {
       // Если выбираем дату окончания и есть дата начала
-      validation = validateDateRange(otherDate, date);
+      validation = validateDateRange(otherDate, normalizedDate);
     }
     
     if (!validation.isValid) {
@@ -118,8 +154,8 @@ const DatePicker = ({ selected, onChange, minDate, className, placeholderText, o
     }
     
     setValidationMessage('');
-    setSelectedDate(date);
-    onChange(date);
+    setSelectedDate(normalizedDate);
+    onChange(normalizedDate);
     setIsOpen(false);
   };
 
@@ -145,7 +181,7 @@ const DatePicker = ({ selected, onChange, minDate, className, placeholderText, o
 
   const isDisabled = (date) => {
     if (!date) return false;
-    return minDate && date < minDate;
+    return normalizedMinDate && date < normalizedMinDate;
   };
 
   const monthNames = {
@@ -171,7 +207,7 @@ const DatePicker = ({ selected, onChange, minDate, className, placeholderText, o
         <span className={selectedDate ? styles.selectedText : styles.placeholderText}>
           {selectedDate ? formatDate(selectedDate) : placeholderText}
         </span>
-        <Calendar className={styles.calendarIcon} />
+        <Calendar strokeWidth={1.5} className={styles.calendarIcon} />
       </button>
 
       {isOpen && (
@@ -179,10 +215,11 @@ const DatePicker = ({ selected, onChange, minDate, className, placeholderText, o
           {/* Header */}
           <div className={styles.calendarHeader}>
             <button
+              type="button"
               onClick={goToPreviousMonth}
               className={styles.navButton}
             >
-              <ChevronLeft className={styles.navIcon} />
+              <ChevronLeft  className={styles.navIcon} />
             </button>
             
             <h3 className={styles.monthTitle}>
@@ -190,6 +227,7 @@ const DatePicker = ({ selected, onChange, minDate, className, placeholderText, o
             </h3>
             
             <button
+              type="button"
               onClick={goToNextMonth}
               className={styles.navButton}
             >
@@ -213,6 +251,7 @@ const DatePicker = ({ selected, onChange, minDate, className, placeholderText, o
           <div className={styles.calendarGrid}>
             {days.map((day, index) => (
               <button
+                type="button"
                 key={index}
                 onClick={() => day && handleDateSelect(day)}
                 disabled={!day || isDisabled(day)}
@@ -239,7 +278,16 @@ const DatePicker = ({ selected, onChange, minDate, className, placeholderText, o
           {/* Today button */}
           <div className={styles.todaySection}>
             <button
-              onClick={() => handleDateSelect(new Date())}
+              type="button"
+              onClick={() => {
+                const today = new Date();
+                const normalizedToday = createDateWithoutTimezone(
+                  today.getFullYear(),
+                  today.getMonth(),
+                  today.getDate()
+                );
+                handleDateSelect(normalizedToday);
+              }}
               className={styles.todayButton}
             >
               {language === 'ru' ? 'Сегодня' : 'Today'}

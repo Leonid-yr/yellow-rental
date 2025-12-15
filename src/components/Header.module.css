@@ -5,7 +5,7 @@
 /* Main Header Container */
 .header {
   background-color: var(--color-header-bg);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  /* box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); */
   position: relative;
   z-index: 100;
 }
@@ -16,7 +16,7 @@
   margin-right: auto;
   padding-left: 1rem;
   padding-right: 1rem;
-  padding-bottom: 1.5rem;
+  /* padding-bottom: 1.5rem; */
 }
 
 @media (min-width: 640px) {
@@ -119,7 +119,7 @@
   gap: 2rem;
 }
 
-@media (min-width: 811px) {
+@media (min-width: 890px) {
   .desktopNav {
     display: flex;
   }
@@ -133,6 +133,11 @@
 
 .navLink:hover {
   color: var(--color-primary);
+}
+
+.navLinkActive {
+  color: var(--color-primary) !important;
+  font-weight: 600;
 }
 
 /* ========================================
@@ -188,7 +193,7 @@
   top: 14px;
 }
 
-@media (max-width: 810px) {
+@media (max-width: 889px) {
   .mobileMenuButton {
     display: block;
   }
@@ -216,7 +221,7 @@
   z-index: 1000;
 }
 
-@media (min-width: 811px) {
+@media (min-width: 890px) {
   .mobileMenu {
     display: none;
   }
@@ -241,9 +246,90 @@
   color: var(--color-primary);
 }
 
+.mobileNavLinkActive {
+  color: var(--color-primary) !important;
+  font-weight: 600;
+}
+
 .languageSwitcherContainer {
   padding-top: 1rem;
   border-top: 1px solid var(--color-header-border);
+}
+
+.mobileLanguageToggleContainer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-header-border);
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mobileLanguageToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: transparent;
+  border: 1px solid var(--color-header-border);
+  border-radius: 0.5rem;
+  color: var(--color-header-text-secondary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 25%;
+}
+
+.mobileLanguageToggle:hover {
+  background-color: var(--color-header-border);
+  color: var(--color-header-text);
+}
+
+.mobileLanguageToggleActive {
+  background-color: var(--color-header-border) !important;
+  color: var(--color-header-text) !important;
+}
+
+.mobileLanguageFlag {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.mobileLanguageCode {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.mobileLanguageChevron {
+  width: 0.875rem;
+  height: 0.875rem;
+  transition: transform 0.3s;
+  color: var(--color-header-text-secondary);
+}
+
+.mobileLanguageChevronRotated {
+  transform: rotate(180deg);
+}
+
+.mobileLanguageToggleSecond {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: transparent;
+  border: 1px solid var(--color-header-border);
+  border-radius: 0.5rem;
+  color: var(--color-header-text-secondary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 25%;
+}
+
+.mobileLanguageToggleSecond:hover {
+  background-color: var(--color-header-border);
+  color: var(--color-header-text);
 }
 
 /* ========================================
@@ -252,6 +338,7 @@
 
 .bookingForm {
   padding: 1.5rem 0rem;
+  /* margin-bottom: 1.5rem; */
 }
 
 .salesTitle {
@@ -354,7 +441,7 @@
 .inputField {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--color-border-primary);
+  border: 1px solid var(--color-border-primary);
   border-radius: 0.75rem;
   transition: all 0.3s;
   outline: none;
@@ -382,9 +469,9 @@
 
 .searchButton {
   width: 100%;
-  height: 3.25rem;
+  height: 3rem;
   border-radius: 0.75rem;
-  border: none;
+  border: 1px solid var(--color-border-primary);
   transition: all 0.3s;
   transform: scale(1);
   display: flex;

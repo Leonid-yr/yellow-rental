@@ -7,6 +7,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { getTranslation } from '../locales/translations';
 import BookingModal from './BookingModal';
 import styles from './HomeScooterCard.module.css';
+import Image from 'next/image';
 
 // Рейтинги скутеров по комфорту, скорости и экономичности
 const scooterRatings = {
@@ -14,7 +15,7 @@ const scooterRatings = {
   'Click 160': { comfort: 4, speed: 5, economy: 4 },
   'Honda Scoopy Urban': { comfort: 3.5, speed: 4, economy: 5 },
   'Aerox': { comfort: 4, speed: 5, economy: 4 },
-  'N-max': { comfort: 5, speed: 4, economy: 4 },
+  'Nmax': { comfort: 5, speed: 4, economy: 4 },
   'Scoopy': { comfort: 4, speed: 4, economy: 5 },
   'Honda PCX 160': { comfort: 4.5, speed: 5, economy: 4 },
   'Yamaha Aerox ABS': { comfort: 4.5, speed: 5, economy: 4 },
@@ -26,7 +27,9 @@ const scooterRatings = {
   'Honda Click 160 ABS': { comfort: 4.5, speed: 5, economy: 4 },
   'Fazzio': { comfort: 4, speed: 4, economy: 5 },
   'Click 125': { comfort: 3.5, speed: 4, economy: 5 },
-  'Grand Filano': { comfort: 5, speed: 4, economy: 5 }
+  'Grand Filano': { comfort: 5, speed: 4, economy: 5 },
+  'Forza 350': { comfort: 5, speed: 5, economy: 3.5},
+  'Xmax 300': { comfort: 5, speed: 5, economy: 3.5}
 };
 
 const HomeScooterCard = ({ scooter }) => {
@@ -87,16 +90,77 @@ const HomeScooterCard = ({ scooter }) => {
   // Получаем рейтинги для текущего скутера
   const scooterRatingsData = getScooterRatings(name);
   
-  // Функция для расчета процента заполнения прогресс-бара
-  const getProgressPercentage = (rating) => {
-    return (rating / 5) * 100;
+  // Функция для создания сегментов рейтинга
+  const createRatingSegments = (rating) => {
+    const segments = [];
+    const fullSegments = Math.floor(rating);
+    const partialSegment = rating - fullSegments;
+    
+    // Создаем 5 сегментов
+    for (let i = 0; i < 5; i++) {
+      let segmentClass = `${styles.ratingSegment} ${styles[`segment${i + 1}`]}`;
+      
+      if (i < fullSegments) {
+        // Полностью заполненные сегменты
+        segmentClass += ` ${styles.filled}`;
+      } else if (i === fullSegments && partialSegment > 0) {
+        // Частично заполненный сегмент
+        segmentClass += ` ${styles.partial}`;
+      }
+      
+      segments.push(
+        <div 
+          key={i} 
+          className={segmentClass}
+          style={i === fullSegments && partialSegment > 0 ? {
+            '--partial-width': `${(1 - partialSegment) * 100}%`
+          } : {}}
+        />
+      );
+    }
+    
+    return segments;
   };
   
   // Получаем текущее изображение
   const currentImage = images[currentImageIndex];
 
   const handleCardClick = () => {
-    router.push(`/eachscooter/${scooter.id}`);
+    // Создаем slug из brand, model, color и номера скутера
+    const createSlug = (brand, model, color, bikeNumber) => {
+      const brandSlug = brand
+        .toLowerCase()
+        .replace(/[^a-z0-9а-яё]/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+  
+      const modelSlug = model
+        .toLowerCase()
+        .replace(/[^a-z0-9а-яё]/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+  
+      const colorSlug = color
+        .toLowerCase()
+        .replace(/[^a-z0-9а-яё]/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+  
+      const bikeNumberSlug = bikeNumber !== undefined && bikeNumber !== null
+        ? bikeNumber
+            .toString()
+            .toLowerCase()
+            .replace(/[^a-z0-9а-яё]/g, '-')
+            .replace(/-+/g, '-')
+            .replace(/^-|-$/g, '')
+        : '';
+
+      return [brandSlug, modelSlug, colorSlug, bikeNumberSlug].filter(Boolean).join('-');
+    };
+  
+    const bikeInfo = scooter.addBike || {};
+    const slug = createSlug(bikeInfo.brand, bikeInfo.model, bikeInfo.color, bikeInfo.bikeNumber);
+    router.push(`/scooters/${slug}`);
   };
 
   return (
@@ -104,10 +168,14 @@ const HomeScooterCard = ({ scooter }) => {
       {/* Image Container */}
       <div className={styles.imageContainer} onClick={handleCardClick}>
         {currentImage ? (
-          <img 
+          <Image 
             src={currentImage} 
             alt={name} 
             className={styles.image}
+            width={200}
+            height={200}
+            quality={85}
+            loading="lazy"
           />
         ) : (
           <div className={styles.imagePlaceholder}>
@@ -138,7 +206,7 @@ const HomeScooterCard = ({ scooter }) => {
             {name}
           </h3>
           <div className={styles.priceContainer}>
-            <span className={styles.price}>от ฿150</span>
+            <span className={styles.price}>{bikeData.priceDay ? language === 'ru' ? `от ฿${bikeData.priceDay}` : `from ฿${bikeData.priceDay}`: '-'}</span>
             <span className={styles.priceLabel}>
               {language === 'ru' ? 'в день' : 'per day'}
             </span>
@@ -150,37 +218,28 @@ const HomeScooterCard = ({ scooter }) => {
           <div className={styles.rating}>
             <Gauge className={styles.starIcon} />
             <div className={styles.progressBarContainer}>
-              <div 
-                className={`${styles.progressBarFill} ${styles.speed}`}
-                style={{ 
-                  width: '100%',
-                  clipPath: `inset(0 ${100 - getProgressPercentage(scooterRatingsData.speed)}% 0 0)`
-                }}
-              ></div>
+              {createRatingSegments(scooterRatingsData.speed)}
+            </div>
+            <div className={styles.tooltip}>
+              {language === 'ru' ? 'Скорость' : 'Speed'}
             </div>
           </div>
           <div className={styles.rating}>
             <Fuel className={styles.starIcon} />
             <div className={styles.progressBarContainer}>
-              <div 
-                className={`${styles.progressBarFill} ${styles.economy}`}
-                style={{ 
-                  width: '100%',
-                  clipPath: `inset(0 ${100 - getProgressPercentage(scooterRatingsData.economy)}% 0 0)`
-                }}
-              ></div>
+              {createRatingSegments(scooterRatingsData.economy)}
+            </div>
+            <div className={styles.tooltip}>
+              {language === 'ru' ? 'Экономичность' : 'Economy'}
             </div>
           </div>
           <div className={styles.rating}>
             <Armchair className={styles.starIcon} />
             <div className={styles.progressBarContainer}>
-              <div 
-                className={`${styles.progressBarFill} ${styles.comfort}`}
-                style={{ 
-                  width: '100%',
-                  clipPath: `inset(0 ${100 - getProgressPercentage(scooterRatingsData.comfort)}% 0 0)`
-                }}
-              ></div>
+              {createRatingSegments(scooterRatingsData.comfort)}
+            </div>
+            <div className={styles.tooltip}>
+              {language === 'ru' ? 'Комфорт' : 'Comfort'}
             </div>
           </div>
         </div>
@@ -227,10 +286,10 @@ const HomeScooterCard = ({ scooter }) => {
           onClick={() => setIsBookingModalOpen(true)}
         >
           <span className={styles.buttonTextDesktop}>
-            {language === 'ru' ? 'Проверить доступность скутера' : 'Check Scooter Availability'}
+          {language === 'ru' ? 'Проверить цену' : 'Check Price'}
           </span>
           <span className={styles.buttonTextMobile}>
-            {language === 'ru' ? 'Забронировать' : 'Book Now'}
+          {language === 'ru' ? 'Проверить цену' : 'Check Price'}
           </span>
         </button>
       </div>
@@ -239,7 +298,7 @@ const HomeScooterCard = ({ scooter }) => {
       <BookingModal 
         isOpen={isBookingModalOpen}
         onClose={() => setIsBookingModalOpen(false)}
-        scooter={scooter}
+        scooter={scooter.addBike}
       />
     </div>
   );

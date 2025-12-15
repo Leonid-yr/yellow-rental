@@ -62,9 +62,11 @@ body {
   color: #1a1a1a;
   margin: 0;
   padding: 0;
-  height: 100%;
   height: -webkit-fill-available;
   overflow-x: hidden;
+  height: 100%;
+  /* min-height: 100%;
+  overflow: hidden; */
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -89,17 +91,17 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
-.btn-secondary {
+/* .btn-secondary {
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   font-weight: 600;
   padding: 12px 24px;
   border-radius: 12px;
-  border: 2px solid var(--color-border-primary);
+  border: 1px solid var(--color-header-bg);
   transition: all 0.3s;
   transform: scale(1);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-}
+} */
 
 .btn-secondary:hover {
   background-color: var(--color-bg-secondary);

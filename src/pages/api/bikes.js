@@ -6,7 +6,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    console.log('🔍 Fetching bikes from Firebase using Admin SDK...');
+    // console.log('🔍 Fetching bikes from Firebase using Admin SDK...');
     
     // Получаем все документы из коллекции 'bikesprice' используя Admin SDK
     const bikesSnapshot = await adminDb.collection('bikes').get();
@@ -19,8 +19,8 @@ export default async function handler(req, res) {
       });
     });
 
-    console.log('✅ Retrieved bikes from Firebase:', bikes.length, 'items');
-    console.log('📊 Sample bike data:', bikes.length > 0 ? bikes[0] : 'No bikes found');
+    // console.log('✅ Retrieved bikes from Firebase:', bikes.length, 'items');
+    // console.log('📊 Sample bike data:', bikes.length > 0 ? bikes[0] : 'No bikes found');
     
     return res.status(200).json({
       success: true,

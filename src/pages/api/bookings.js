@@ -24,7 +24,7 @@ async function handleGetBookings(req, res) {
       });
     });
 
-    console.log('✅ Retrieved bookings:', bookings.length);
+    // console.log('✅ Retrieved bookings:', bookings.length);
 
     return res.status(200).json({
       success: true,
@@ -56,9 +56,11 @@ async function handleCreateBooking(req, res) {
       deposit,
       helmets,
       comment,
+      customerName,
       telegramPhone,
       whatsappPhone,
-      deliveryAddress
+      deliveryAddress,
+      utmAgent
     } = req.body;
 
     // Валидация обязательных полей
@@ -98,22 +100,25 @@ async function handleCreateBooking(req, res) {
       deposit: deposit || '3000/100$',
       helmets: parseInt(helmets) || 0,
       comment: comment || '',
+      customerName,
       telegramPhone: telegramPhone || '',
       whatsappPhone: whatsappPhone || '',
       deliveryAddress: deliveryAddress || '',
       createdAt: new Date().toISOString(),
+      createBy: 'site',
+      utmAgent,
       status: 'pending' // pending, confirmed, cancelled
     };
 
     // Сохраняем в Firebase
     const docRef = await adminDb.collection('bookingNew').add(bookingData);
 
-    console.log('✅ Booking created successfully:', {
-      bookingId: docRef.id,
-      scooterId,
-      startDate,
-      endDate
-    });
+    // console.log('✅ Booking created successfully:', {
+    //   bookingId: docRef.id,
+    //   scooterId,
+    //   startDate,
+    //   endDate
+    // });
 
     return res.status(200).json({
       success: true,

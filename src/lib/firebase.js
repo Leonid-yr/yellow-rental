@@ -13,6 +13,12 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
 };
 
+// Проверяем наличие обязательных переменных
+if (!firebaseConfig.storageBucket) {
+  console.error('⚠️ WARNING: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET is not set!');
+  console.error('Storage functionality will not work. Please set the variable in your environment.');
+}
+
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 

@@ -1,5 +1,6 @@
 import { initializeApp, getApps, cert } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
+import { getStorage } from 'firebase-admin/storage';
 
 // Конфигурация Firebase Admin SDK
 const firebaseAdminConfig = {
@@ -18,6 +19,7 @@ const firebaseAdminConfig = {
 // Инициализация Firebase Admin SDK
 let adminApp;
 let adminDb;
+let adminStorage;
 
 try {
   // Проверяем, не инициализировано ли уже приложение
@@ -31,12 +33,15 @@ try {
   }
   
   adminDb = getFirestore(adminApp);
+  adminStorage = getStorage(adminApp);
   console.log('✅ Firebase Admin SDK initialized successfully');
+  console.log('✅ Firestore initialized:', !!adminDb);
+  console.log('✅ Storage initialized:', !!adminStorage);
 } catch (error) {
   console.error('❌ Error initializing Firebase Admin SDK:', error);
   throw error;
 }
 
-export { adminDb };
+export { adminDb, adminStorage };
 export default adminApp;
 
